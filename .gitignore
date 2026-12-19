@@ -2,3 +2,5 @@ crawler/logs/
 node_modules/
 *.tmp
 *.zip
+gh_*.log
+*.log

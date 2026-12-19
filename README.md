@@ -9,13 +9,24 @@ crawler, rewrites the data block inside `index.html`, and pushes the result — 
 
 ```
 .github/workflows/daily.yml   cron 23:30 UTC (07:30 Asia/Shanghai) + manual run
-index.html                    the whole site: layout, i18n, hash routing, inlined data
+index.html                    the whole site: layout, i18n, hash routing, inlined data, signup form
 crawler/crawl.mjs             fetch + parse + dedupe → crawler/data/conferences.json
 crawler/build.mjs             inject CRAWLED[] into index.html between the marker comments
+crawler/notify.mjs            keyword-matched daily digest via Brevo
 crawler/sources.json          adapters on/off, date window, limits, delay
 crawler/data/conferences.json crawl store (committed so dedupe survives fresh runners)
 crawler/data/curated.json     snapshot of the hand-curated rows, used to skip duplicates
+supabase/schema.sql           subscribers table, RLS policy, unsubscribe RPC
+SETUP.md                      one-time setup: Supabase project, Brevo sender, GitHub secrets
 ```
+
+## Free email alerts
+
+Visitors subscribe at `#/signup` with an email, a discipline and keywords (taxonomy chips + free text).
+Signups go straight into Supabase (insert-only for the public key); each morning the workflow matches the
+day's new conferences against every subscriber's keywords and mails only the hits with Brevo.
+One keyword hit is required, discipline only affects ranking, and no match means no mail.
+Setup lives in [SETUP.md](SETUP.md).
 
 ## Run it locally
 

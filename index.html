@@ -327,6 +327,25 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   .svc{grid-template-columns:1fr}
   .strip{grid-template-columns:1fr}
 }
+/* ===== 订阅页 / signup ===== */
+.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.su-side{padding:22px 24px}
+.su-side h3{font-size:15px;color:#123a5c;margin:0 0 10px}
+.su-side ul{margin:0 0 14px 18px;padding:0;color:#4a5f74;font-size:13.2px;line-height:1.9}
+.free-badge{display:inline-flex;align-items:center;gap:6px;background:#e8f6ee;color:#1f7a45;border:1px solid #cbe9d8;border-radius:14px;padding:3px 10px;font-size:12px;font-weight:500}
+.kwbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kwchip{border:1px solid #d5dee8;background:#f7fafc;border-radius:13px;padding:5px 11px;font-size:12.5px;color:#3c526a;cursor:pointer;user-select:none;line-height:1.4}
+.kwchip:hover{border-color:#a9c3dd}
+.kwchip.on{background:#e8f1fb;border-color:#8fb6dc;color:#12558f;font-weight:500}
+.kwchip .x{color:#8fa3b6;margin-left:5px;font-weight:600}
+.kwgroup{font-size:12px;color:#7b8b9c;margin:11px 0 3px;letter-spacing:.2px}
+.kwadd{display:flex;gap:8px;margin-top:10px}
+.kwadd input{flex:1}
+.su-ok{text-align:center;padding:38px 26px 34px}
+.su-ok .tick{width:54px;height:54px;border-radius:50%;background:#e8f6ee;color:#1f7a45;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.su-ok h2{font-size:20px;color:#123a5c;margin:0 0 8px}
+.su-warn{background:#fff8e6;border:1px solid #f2ddb8;color:#8a5a08;border-radius:6px;padding:9px 12px;font-size:12.6px;margin-bottom:12px}
+@media (max-width:1000px){.signup-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -784,6 +803,7 @@ function renderFooter(){
       <a href="#/list">${en?'All conferences':'全部会议'}</a>
       <a href="#/calendar">${en?'Calendar':'会议月历'}</a>
       <a href="#/publish">${en?'Submit a conference':'我要发布会议'}</a>
+      <a href="#/signup">${en?'Conference alerts':'会议订阅'}</a>
       <a href="#/my">${en?'My meetings':'我的会议'}</a>
       <a href="#/news">${en?'Conference news':'会议报道'}</a>
     </div>
@@ -1573,6 +1593,209 @@ function submitReg(e, id){
 }
 
 /* ============ 9. 发布会议 ============ */
+/* ============ 会议订阅 / signup ============ */
+const SIGNUP = {
+  url: '',           // https://<project>.supabase.co
+  anonKey: '',       // project anon public key
+  page: 'https://muhammadhassanyaqoob-commits.github.io/conference-aggregator/'
+};
+function signupReady(){ return !!(SIGNUP.url && SIGNUP.anonKey); }
+function suHeaders(){
+  return {'Content-Type':'application/json','apikey':SIGNUP.anonKey,'Authorization':'Bearer '+SIGNUP.anonKey};
+}
+state.signupCid = state.signupCid || 5;
+state.signupTags = state.signupTags || [];
+state.signupFree = state.signupFree || [];
+
+function viewSignup(){
+  const en = state.lang === 'en';
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('会议订阅','Conference alerts')}</div>
+    <div class="phead"><div>
+      <h1>${L('订阅你研究领域的会议提醒','Get conference alerts for your field')}</h1>
+      <div class="sub">${L('填写邮箱和关键词，之后每天抓取到的新会议会按关键词匹配，只把相关的发到你的邮箱。','Enter your email and keywords; each day’s newly collected conferences are matched against them and only the relevant ones are mailed to you.')}</div>
+    </div><div><span class="free-badge">${L('● 完全免费','● Free of charge')}</span></div></div>
+
+    <div class="signup-grid">
+      <div class="card su-side">
+        <h3>${L('你会收到什么','What you get')}</h3>
+        <ul>
+          <li>${L('每天一次汇总邮件，只列出与你的关键词相关的会议','One digest a day, listing only conferences that match your keywords')}</li>
+          <li>${L('包含会议名称、时间、地点、截稿日期和原文链接','Title, dates, venue, submission deadline and the source link')}</li>
+          <li>${L('关键词可随时调整——回复邮件或重新提交即可','Change keywords any time — reply to the mail or submit again')}</li>
+          <li>${L('没有匹配就不发信，不会打扰你','No match, no email — we stay quiet')}</li>
+        </ul>
+        <h3>${L('我们怎么匹配','How matching works')}</h3>
+        <p style="font-size:13.2px;color:#4a5f74;line-height:1.85;margin:0 0 12px">
+          ${L('关键词会与会议的中英文标题、主办单位、城市和学科标签逐一比对；学科分类命中会提高排序，但只有关键词命中才会出现在你的邮件里。','Keywords are checked against each conference’s Chinese and English title, organiser, city and subject tags. A matching discipline lifts the ranking, but only a keyword hit puts it in your mail.')}
+        </p>
+        <p style="font-size:12.4px;color:#7b8b9c;line-height:1.8;margin:0">
+          ${L('我们只存邮箱、姓名、单位、学科和关键词，用于发送会议提醒；每封邮件都带退订链接。','We store only your email, name, affiliation, discipline and keywords, used solely to send these alerts. Every mail carries an unsubscribe link.')}
+        </p>
+      </div>
+
+      <div class="card panel">
+        ${signupReady() ? '' : `<div class="su-warn">${L('后台尚未接入：表单可以填写，但提交还不会入库。管理员需在 index.html 的 SIGNUP 里填入 Supabase URL 与 anon key（见 SETUP.md）。','Backend not connected yet: the form works but submissions are not stored. Fill in the Supabase URL and anon key in the SIGNUP block of index.html (see SETUP.md).')}</div>`}
+        <form onsubmit="return submitSignup(event)">
+          <div class="form-grid">
+            <div class="form-row"><label class="req">${L('姓名','Name')}</label><input id="sName" placeholder="${L('例如：张伟','e.g. Wei Zhang')}" /></div>
+            <div class="form-row"><label class="req">${L('邮箱','Email')}</label><input id="sMail" type="email" placeholder="you@university.edu.cn" /></div>
+            <div class="form-row full"><label>${L('单位 / 学校','Affiliation')}</label><input id="sAff" placeholder="${L('选填，例如：浙江大学计算机学院','Optional, e.g. Zhejiang University')}" /></div>
+            <div class="form-row full"><label class="req">${L('主要学科','Primary field')}</label>
+              <select id="sCid" onchange="changeSignupCid(this.value)">
+                ${CATS.map(c=>`<option value="${c.id}" ${c.id===state.signupCid?'selected':''}>${en?c.en:c.name}</option>`).join('')}
+              </select></div>
+            <div class="form-row full">
+              <label>${L('研究关键词','Research keywords')} <span style="color:#8a9aab;font-weight:400">${L('（已选','(selected')} <b id="kwCount">${state.signupTags.length + state.signupFree.length}</b>${L('）','）')}</span></label>
+              <div id="kwBox"></div>
+              <div class="kwadd">
+                <input id="sFree" placeholder="${L('输入自己的关键词，回车添加，例如：钙钛矿太阳能电池','Type your own keyword and press Enter, e.g. perovskite solar cells')}" onkeydown="if(event.key==='Enter'){event.preventDefault();addFreeKw();}" />
+                <button class="btn sm ghost" type="button" onclick="addFreeKw()">${L('添加','Add')}</button>
+              </div>
+            </div>
+            <div class="form-row full">
+              <label class="checks" style="color:#41556a;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.65"><input type="checkbox" id="sAgree" style="margin-top:3px" /> <span>${L('我同意接收会议提醒邮件，并已阅读上述数据用途说明（免费，可随时退订）','I agree to receive conference alert emails and have read the data-use note above (free, unsubscribe any time)')}</span></label>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+            <button class="btn accent" type="submit" id="suBtn">${L('免费订阅','Subscribe free')}</button>
+            <span style="font-size:12.4px;color:#8a9aab">${L('无需付费，无需注册账号','No payment, no account needed')}</span>
+          </div>
+        </form>
+      </div>
+    </div>`;
+  renderKwBox();
+}
+function changeSignupCid(v){
+  state.signupCid = +v;
+  state.signupTags = [];
+  renderKwBox();
+}
+function renderKwBox(){
+  const box = $id('kwBox');
+  if(!box) return;
+  const en = state.lang === 'en';
+  const groups = TOPICS[state.signupCid] || [];
+  let h = '';
+  groups.forEach(g=>{
+    h += `<div class="kwgroup">${esc(en ? g[0][1] : g[0][0])}</div><div class="kwbox">` +
+      g[1].map(t=>{
+        const on = state.signupTags.indexOf(t[0]) > -1;
+        return `<span class="kwchip${on?' on':''}" data-k="${esc(t[0])}" onclick="toggleKw(this)">${esc(en?t[1]:t[0])}</span>`;
+      }).join('') + `</div>`;
+  });
+  if(state.signupFree.length){
+    h += `<div class="kwgroup">${L('自定义关键词','Your own keywords')}</div><div class="kwbox">` +
+      state.signupFree.map((k,i)=>`<span class="kwchip on">${esc(k)}<span class="x" onclick="removeKw(${i})">×</span></span>`).join('') + `</div>`;
+  }
+  box.innerHTML = h;
+  const c = $id('kwCount');
+  if(c) c.textContent = state.signupTags.length + state.signupFree.length;
+}
+function toggleKw(el){
+  const k = el.getAttribute('data-k');
+  const i = state.signupTags.indexOf(k);
+  if(i > -1) state.signupTags.splice(i,1); else state.signupTags.push(k);
+  renderKwBox();
+  return false;
+}
+function addFreeKw(){
+  const inp = $id('sFree');
+  if(!inp) return;
+  const raw = inp.value.trim().replace(/[,，;；]+$/,'');
+  if(raw.length < 2){ toast(L('关键词至少 2 个字符','A keyword needs at least 2 characters')); return; }
+  if(state.signupFree.length + state.signupTags.length >= 20){ toast(L('最多 20 个关键词','20 keywords maximum')); return; }
+  if(state.signupFree.indexOf(raw) === -1 && state.signupTags.indexOf(raw) === -1) state.signupFree.push(raw);
+  inp.value = '';
+  renderKwBox();
+}
+function removeKw(i){
+  state.signupFree.splice(i,1);
+  renderKwBox();
+}
+async function submitSignup(e){
+  e.preventDefault();
+  const v = id => ($id(id) ? $id(id).value.trim() : '');
+  const name = v('sName'), email = v('sMail').toLowerCase(), aff = v('sAff');
+  const cid = +($id('sCid') ? $id('sCid').value : state.signupCid);
+  const kws = state.signupTags.concat(state.signupFree);
+  if(name.length < 2){ toast(L('请填写姓名','Please enter your name')); return false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ toast(L('邮箱格式不正确','That email address looks invalid')); return false; }
+  if(kws.length === 0){ toast(L('请至少选择一个关键词','Please pick at least one keyword')); return false; }
+  if(!$id('sAgree').checked){ toast(L('请勾选同意接收提醒邮件','Please tick the consent box')); return false; }
+  if(!signupReady()){ toast(L('后台尚未接入，暂时无法保存','Backend not connected yet — cannot save')); return false; }
+
+  const btn = $id('suBtn');
+  if(btn){ btn.disabled = true; btn.textContent = L('提交中…','Submitting…'); }
+  const body = {
+    name, email, affiliation: aff || null, discipline: cid,
+    keywords: kws, lang: state.lang, source: 'web'
+  };
+  try{
+    const r = await fetch(SIGNUP.url.replace(/\/+$/,'') + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: Object.assign(suHeaders(), {'Prefer':'return=minimal'}),
+      body: JSON.stringify(body)
+    });
+    if(r.status === 201 || r.status === 204){ showSignupDone(email, kws, cid); return false; }
+    if(r.status === 409){ toast(L('这个邮箱已经订阅过了','This email is already subscribed')); }
+    else {
+      const t = await r.text();
+      console.warn('signup failed', r.status, t);
+      toast(L('提交失败，请稍后重试','Submission failed — please retry'));
+    }
+  }catch(err){
+    console.error(err);
+    toast(L('网络异常，请稍后重试','Network error — please retry'));
+  }
+  if(btn){ btn.disabled = false; btn.textContent = L('免费订阅','Subscribe free'); }
+  return false;
+}
+function showSignupDone(email, kws, cid){
+  const en = state.lang === 'en';
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('会议订阅','Conference alerts')}</div>
+    <div class="card su-ok">
+      <div class="tick">✓</div>
+      <h2>${L('订阅成功，完全免费','You’re subscribed — free')}</h2>
+      <p style="color:#4a5f74;font-size:13.6px;line-height:1.9;margin:0 auto 14px;max-width:560px">
+        ${L('确认邮件会发到','We’ll send to')} <b>${esc(email)}</b>${L('，只包含与下列关键词相关的新会议；没有匹配的那天不会发信。',' — only new conferences matching the keywords below; on days with no match we send nothing.')}
+      </p>
+      <div class="kwbox" style="justify-content:center;margin-bottom:16px">
+        ${kws.map(k=>`<span class="kwchip on">${esc(k)}</span>`).join('')}
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn accent" href="#/list">${L('先去看看会议列表','Browse the conference list')}</a>
+        <a class="btn ghost" href="#/signup" onclick="state.signupTags=[];state.signupFree=[]">${L('再订阅一个邮箱','Add another email')}</a>
+      </div>
+      <p style="font-size:12.2px;color:#8a9aab;margin-top:16px">${L('想改关键词：直接重新提交同一邮箱，会覆盖旧的订阅。','To change keywords, submit the same email again — it overwrites the previous entry.')}</p>
+    </div>`;
+  window.scrollTo({top:0});
+  const k = 'sn_sub'; try{ localStorage.setItem(k, JSON.stringify({email, kws, cid, at: TODAY})); }catch(e){}
+}
+async function viewUnsubscribe(token){
+  app.innerHTML = `<div class="card su-ok"><p style="color:#4a5f74">${L('正在处理退订…','Processing your unsubscribe…')}</p></div>`;
+  let ok = false, msg = '';
+  if(!signupReady()){ msg = L('后台尚未接入','Backend not connected'); }
+  else if(!token){ msg = L('退订链接不完整','The unsubscribe link is incomplete'); }
+  else {
+    try{
+      const r = await fetch(SIGNUP.url.replace(/\/+$/,'') + '/rest/v1/rpc/unsubscribe', {
+        method:'POST', headers: suHeaders(), body: JSON.stringify({p_token: token})
+      });
+      if(r.ok){ ok = await r.json(); msg = ok ? L('已退订，你不会再收到会议提醒。','Unsubscribed — you will not receive further alerts.') : L('该邮箱已退订或链接已失效。','This address is already unsubscribed, or the link has expired.'); }
+      else { msg = L('退订失败，请稍后重试。','Unsubscribe failed — please retry later.'); }
+    }catch(e){ console.error(e); msg = L('网络异常，请稍后重试。','Network error — please retry later.'); }
+  }
+  app.innerHTML = `
+    <div class="card su-ok">
+      <div class="tick" style="${ok?'':'background:#fdeaea;color:#b23a3a'}">${ok?'✓':'!'}</div>
+      <h2>${ok ? L('已退订','Unsubscribed') : L('退订未完成','Not unsubscribed')}</h2>
+      <p style="color:#4a5f74;font-size:13.4px;margin:0 0 16px">${esc(msg)}</p>
+      <a class="btn ghost" href="#/">${L('返回首页','Back home')}</a>
+    </div>`;
+}
+
 function viewPublish(){
   const en = state.lang === 'en';
   app.innerHTML = `
@@ -1789,6 +2012,7 @@ const NAV = [
   [['精品会议','Featured'],'#/list?hot=1','hot'],
   [['会议报道','News'],'#/news','/news'],
   [['我要发布会议','Submit'],'#/publish','/publish'],
+  [['会议订阅','Alerts'],'#/signup','/signup'],
   [['我的会议','My meetings'],'#/my','/my']
 ];
 function renderNav(active){
@@ -1826,6 +2050,8 @@ function render(){
     case 'calendar': renderNav('/calendar'); viewCalendar(); break;
     case 'detail': renderNav('/detail'); viewDetail(seg[1]); break;
     case 'publish': renderNav('/publish'); viewPublish(); break;
+    case 'signup': renderNav('/signup'); viewSignup(); break;
+    case 'unsubscribe': renderNav('/signup'); viewUnsubscribe(q.get('token')||''); break;
     case 'my': renderNav('/my'); viewMy(); break;
     case 'news': renderNav('/news'); viewNews(); break;
     case 'article': renderNav('/news'); viewArticle(seg[1]); break;

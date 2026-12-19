@@ -32,6 +32,16 @@ jobs:
         working-directory: crawler
         run: node build.mjs
 
+      - name: Mail keyword-matched digests
+        working-directory: crawler
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_FROM_NAME: ${{ secrets.MAIL_FROM_NAME }}
+        run: node notify.mjs
+
       - name: Commit and push if the page changed
         run: |
           if git diff --quiet -- index.html crawler/data/conferences.json; then
