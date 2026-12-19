@@ -41,8 +41,12 @@ open index.html    # or: python -m http.server 8000
 | Source | What it gives | State |
 | --- | --- | --- |
 | ScienceNet 会议 | newest list + 8 subject pages + detail pages (date, venue, organiser) | live |
-| WikiCFP | CFP listings, computer science | live |
+| WikiCFP | CFP listings: home, computer science, education | live |
+| Conference Alerts | education/teaching topics (Higher Education, Teaching & Learning, E-learning, Distance Education, Lifelong Learning) | live |
 | ai-deadlines | YAML deadlines | disabled, upstream stops at 2025 |
+
+Education rows from WikiCFP's education listing and from Conference Alerts are filed under the ninth
+discipline, `教育科学 / Education` (`cid: 10`).
 
 Adding one: write an adapter in `crawl.mjs` returning
 `{title, en, start, end, loc, city, org, deadline, url, idx[], cid}`, enable it in `sources.json`, and add a

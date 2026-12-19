@@ -183,9 +183,11 @@ async function wikicfp() {
   const items = [];
   const urls = [
     'http://wikicfp.com/cfp/home',
-    'http://wikicfp.com/cfp/call?conference=computer%20science&page=1'
+    'http://wikicfp.com/cfp/call?conference=computer%20science&page=1',
+    'http://wikicfp.com/cfp/call?conference=education&page=1'
   ];
-  for (const url of urls.slice(0, CFG.limits.wikicfpPages + 0)) {
+  for (const url of urls.slice(0, Math.max(2, CFG.limits.wikicfpPages))) {
+    const eduPage = /conference=education/.test(url);
     let html = '';
     try { html = await get(url); } catch (e) { console.log('  ! wikicfp failed:', url, e.message); continue; }
     const rows = html.split('<tr').slice(1);
@@ -212,13 +214,15 @@ async function wikicfp() {
           }
         }
         const place = splitEnPlace(where);
+        if (/virtual|online|worldwide/i.test(place.city) || /virtual|online/i.test(place.loc)) { place.city = 'Online'; place.loc = 'Online'; }
         const title = current.full && current.full.length > current.abbr.length ? current.full : current.abbr;
         if (start && start >= W_FROM && start <= W_TO) {
           items.push({
             title: current.abbr, en: title, start, end,
             loc: place.loc, city: place.city,
             org: '', deadline: parseEnDate(deadline),
-            idx: ['EI'],
+            idx: eduPage ? [] : ['EI'],
+            cid: eduPage ? 10 : undefined,
             url: `http://wikicfp.com/cfp/servlet/event.showcfp?eventid=${current.eventid}`,
             source: 'wikicfp', lang: 'en', extId: current.eventid
           });
@@ -226,6 +230,53 @@ async function wikicfp() {
         current = null;
       }
     }
+    await sleep(DELAY);
+  }
+  return items;
+}
+
+/* ---------- source: conferencealerts.com ---------- */
+const CA_MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+async function conferenceAlerts() {
+  const items = [];
+  const topics = CFG.limits.conferencealertsTopics || ['Higher Education'];
+  const seen = new Set();
+  for (const topic of topics) {
+    const url = 'https://www.conferencealerts.com/topic-listing?topic=' + encodeURIComponent(topic);
+    let html = '';
+    try { html = await get(url); } catch (e) { console.log('  ! conferencealerts failed:', topic, e.message); continue; }
+    const chunks = html.split('show-event?id=').slice(1);
+    let taken = 0;
+    for (const chunk of chunks) {
+      const idm = chunk.match(/^(\d+)/);
+      if (!idm) continue;
+      const id = idm[1];
+      if (seen.has(id)) continue;
+      const body = chunk.slice(0, 1600);
+      const tm = body.match(/^[^>]*>\s*([^<]{8,240})<\/a>/);
+      if (!tm) continue;
+      const title = tidy(tm[1]).replace(/\s+/g, ' ');
+      const dm = body.match(/<strong>\s*(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-–]\s*(\d{1,2})(?:st|nd|rd|th)?)?\s+([A-Za-z]{3,9})\.?\s+(\d{4})\s*<\/strong>/);
+      if (!dm) continue;
+      const mo = CA_MONTHS[dm[3].toLowerCase()] || MONTHS[dm[3].slice(0, 3).toLowerCase()];
+      if (!mo) continue;
+      const start = `${dm[4]}-${pad2(mo)}-${pad2(+dm[1])}`;
+      const end = dm[2] ? `${dm[4]}-${pad2(mo)}-${pad2(+dm[2])}` : start;
+      if (start < W_FROM || start > W_TO) continue;
+      const tail = body.slice(body.indexOf(dm[0]) + dm[0].length);
+      const pm = tail.match(/<strong>\s*([^<]{3,90}?)\s*<\/strong>/);
+      const place = splitEnPlace(pm ? pm[1] : '');
+      seen.add(id);
+      taken++;
+      items.push({
+        title, en: '', start, end,
+        loc: place.loc, city: place.city, org: '', deadline: '',
+        idx: [], cid: 10,
+        url: `https://www.conferencealerts.com/show-event?id=${id}`,
+        source: 'conferencealerts', lang: 'en', extId: id
+      });
+    }
+    console.log(`  conferencealerts: ${topic} → ${taken} in-window item(s)`);
     await sleep(DELAY);
   }
   return items;
@@ -335,6 +386,7 @@ async function run(name, fn) {
 
 await run('sciencenet', sciencenet);
 await run('wikicfp', wikicfp);
+await run('conferencealerts', conferenceAlerts);
 await run('ai-deadlines', aiDeadlines);
 
 /* merge */
@@ -346,6 +398,8 @@ for (const item of collected) {
     const hit = store.conferences.find(c => keysOf(c).some(k => keys.includes(k)));
     if (hit) {
       if (item.deadline && item.deadline !== hit.deadline) hit.deadline = item.deadline;
+      if (item.cid && hit.cid !== item.cid && hit.cid === 9) hit.cid = item.cid;
+      if (item.city === 'Online' && hit.city !== 'Online') { hit.city = 'Online'; hit.loc = 'Online'; }
       if (item.url && item.url !== hit.url) hit.url = item.url;
       hit.lastSeen = TODAY;
       if (!hit.sources.includes(item.source)) hit.sources.push(item.source);
@@ -380,6 +434,11 @@ for (const item of collected) {
 const before = store.conferences.length;
 store.conferences = store.conferences.filter(c => c.end >= addDays(TODAY, -45));
 const pruned = before - store.conferences.length;
+
+/* normalise online-only venues */
+for (const c of store.conferences) {
+  if (/virtual|worldwide/i.test(`${c.city} ${c.loc}`)) { c.city = 'Online'; c.loc = 'Online'; }
+}
 
 store.updated = new Date().toISOString();
 store.stats = { addedToday: added, updated, skipped, pruned, total: store.conferences.length, requests: reqCount, errors };
