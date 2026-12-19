@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>科学网 · 会议频道（克隆演示）</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" />
+<style>
+:root{
+  --blue:#0f4c81; --blue-d:#0a3557; --blue-m:#16659f; --blue-l:#eaf2fa;
+  --ink:#1e2b39; --muted:#6b7c8f; --line:#e3e9f0; --bg:#f2f4f7;
+  --accent:#d9663a; --green:#1e8e5a; --purple:#5f4bb6; --gold:#b8892f;
+  --radius:8px; --shadow:0 1px 2px rgba(16,42,67,.06),0 6px 18px rgba(16,42,67,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:var(--bg); font-size:14px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-m)}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35}
+p{margin:0 0 10px}
+input,select,textarea,button{font-family:inherit;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- 顶部 ---------- */
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.topbar .wrap{height:66px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand .logo{
+  font-family:"Noto Serif SC",serif;font-weight:700;font-size:26px;letter-spacing:2px;
+  color:var(--blue);line-height:1;
+}
+.brand .logo i{font-style:normal;color:var(--accent)}
+.brand .chan{
+  font-size:12px;color:#fff;background:var(--blue);padding:2px 8px;border-radius:3px;letter-spacing:1px;
+}
+.topbar .date{color:var(--muted);font-size:13px;flex-shrink:0}
+.topsearch{margin-left:auto;display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:20px;background:#f7f9fc;padding:3px 4px 3px 12px}
+.topsearch input{border:0;background:transparent;outline:none;width:190px;color:var(--ink)}
+.topsearch button{border:0;background:var(--blue);color:#fff;border-radius:16px;padding:4px 14px;cursor:pointer}
+.topsearch button:hover{background:var(--blue-m)}
+.langsw{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:0 0 auto;background:#f7f9fc;margin-left:10px}
+.langsw button{border:0;background:transparent;padding:5px 11px;font-size:12.5px;color:var(--muted);cursor:pointer;line-height:1.2}
+.langsw button:hover{color:var(--blue)}
+.langsw button.on{background:var(--blue);color:#fff}
+
+.nav{background:linear-gradient(180deg,#12558f,#0d4272);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.nav .wrap{display:flex;align-items:stretch;gap:2px;overflow-x:auto}
+.nav a{
+  color:#e8f1f9;padding:11px 18px;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;
+}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a.on{background:rgba(255,255,255,.16);color:#fff;border-bottom-color:#f0b429;font-weight:500}
+.nav .spacer{flex:1}
+.nav a.cta{color:#fff3e0;font-weight:500}
+
+.page{padding:18px 0 46px;min-height:60vh}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--blue)}
+.crumb span{margin:0 6px;color:#c3ccd8}
+
+/* ---------- 卡片 ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eef2f6}
+.card-h h2{font-size:16px;color:var(--blue);border-left:4px solid var(--blue);padding-left:9px;line-height:1.1}
+.card-h .more{font-size:12.5px;color:var(--muted)}
+.card-h .more:hover{color:var(--blue)}
+.card-b{padding:14px 16px}
+.card-b.tight{padding:8px 10px}
+
+/* ---------- 首页布局 ---------- */
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* 轮播 */
+.hero{position:relative;border-radius:calc(var(--radius) + 2px);overflow:hidden;box-shadow:var(--shadow);background:#0b2f4d}
+.slides{position:relative;height:262px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .5s;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.slide.on{opacity:1}
+.slide::after{content:"";position:absolute;right:-60px;top:-70px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.slide .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.slide .abbr{font-family:"Noto Serif SC",serif;font-size:46px;font-weight:700;letter-spacing:2px;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.2)}
+.slide h3{font-size:19px;font-weight:500;margin:6px 0 10px;max-width:640px}
+.slide .meta{font-size:13.5px;opacity:.95;display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.slide .btn{width:fit-content}
+.hero .dots{position:absolute;right:18px;bottom:16px;display:flex;gap:6px;z-index:3}
+.hero .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;display:block}
+.hero .dots i.on{background:#fff;width:20px;border-radius:5px}
+.hero .navbtn{
+  position:absolute;top:50%;transform:translateY(-50%);width:32px;height:52px;border:0;cursor:pointer;
+  background:rgba(0,0,0,.18);color:#fff;font-size:20px;z-index:3;opacity:0;transition:opacity .2s;
+}
+.hero:hover .navbtn{opacity:1}
+.hero .navbtn.prev{left:0}.hero .navbtn.next{right:0}
+
+/* 按钮 */
+.btn{display:inline-block;border:1px solid transparent;border-radius:5px;padding:7px 16px;font-size:13.5px;cursor:pointer;background:var(--blue);color:#fff;text-align:center}
+.btn:hover{background:var(--blue-m);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue);border-color:#c8d9ea}
+.btn.ghost:hover{background:var(--blue-l)}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#c4552c}
+.btn.sm{padding:4px 10px;font-size:12.5px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* 标签 */
+.tag{display:inline-block;font-size:11.5px;line-height:1.7;padding:0 6px;border-radius:3px;background:var(--blue-l);color:var(--blue);border:1px solid #d5e5f4;margin-right:4px;white-space:nowrap}
+.tag.ei{background:#e8f6ee;color:var(--green);border-color:#cbe9d8}
+.tag.src{background:#fff5e6;color:#a8620a;border-color:#f2ddb8}
+.tag.sc{background:#efecfb;color:var(--purple);border-color:#ddd6f6}
+.tag.ieee{background:#e9efff;color:#2246a8;border-color:#cdd9f8}
+.tag.new{background:#fdeee8;color:var(--accent);border-color:#f6d5c7}
+.tag.soft{background:#f4f6f9;color:var(--muted);border-color:#e6eaf0}
+
+/* 精品会议横滑 */
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px 16px}
+.mini{
+  border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff;
+  display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s;
+}
+.mini:hover{box-shadow:0 6px 18px rgba(16,42,67,.12);transform:translateY(-2px)}
+.mini .cap{height:86px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Noto Serif SC",serif;font-size:22px;letter-spacing:1px;position:relative}
+.mini .cap b{font-weight:700}
+.mini .body{padding:9px 11px 11px}
+.mini .t{font-size:13.2px;line-height:1.45;height:38px;overflow:hidden;color:var(--ink);display:block}
+.mini .t:hover{color:var(--blue)}
+.mini .m{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:6px}
+.mini .m span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #eef2f6;vertical-align:middle}
+th{background:#f7f9fc;color:#4a5b6d;font-size:12.5px;font-weight:500;white-space:nowrap}
+tbody tr:hover{background:#f8fbfe}
+mark{background:#fff2b2;color:inherit;padding:0 1px;border-radius:2px}
+td.name a{color:var(--ink);font-weight:400}
+td.name a:hover{color:var(--blue)}
+.tbl-wrap{overflow-x:auto}
+.nowrap{white-space:nowrap}
+.datecell{color:var(--blue);font-family:"Noto Serif SC",serif;font-weight:600;white-space:nowrap}
+.loccell{color:#41556a;white-space:nowrap}
+
+/* 侧栏 */
+.side{display:flex;flex-direction:column;gap:18px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:6px 10px 12px}
+.svc a{display:flex;align-items:center;gap:7px;padding:7px 4px;font-size:13px;color:#3b4d60;border-bottom:1px dashed #eef2f6}
+.svc a:hover{color:var(--blue)}
+.svc .ico{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#f7c08a,#e2703a);flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px}
+.cats{padding:6px 10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.cats a{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px dashed #eef2f6;font-size:13.5px;color:#2f4154}
+.cats a:hover{color:var(--blue);background:#f8fbfe}
+.cats .n{color:#a9b6c4;font-size:12px}
+.cal{padding:10px 12px 14px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-family:"Noto Serif SC",serif;font-size:15px;color:var(--blue)}
+.cal-h button{border:1px solid var(--line);background:#fff;border-radius:4px;width:24px;height:24px;line-height:1;cursor:pointer;color:var(--muted)}
+.cal-h button:hover{color:var(--blue);border-color:#c8d9ea}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cal-years{display:flex;gap:6px;margin-bottom:8px}
+.cal-years a{flex:1;text-align:center;padding:3px 0;border:1px solid #edf1f6;border-radius:4px;font-size:12.5px;color:#5b6c7e;background:#fafcfe}
+.cal-years a:hover{border-color:#bcd4ea;color:var(--blue)}
+.cal-years a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.months a{display:flex;flex-direction:column;align-items:center;padding:7px 2px;border:1px solid #edf1f6;border-radius:5px;font-size:12.5px;color:#40536a;background:#fafcfe}
+.months a:hover{border-color:#bcd4ea;background:var(--blue-l);color:var(--blue)}
+.months a b{font-size:12px;font-weight:500}
+.months a i{font-style:normal;font-size:11px;color:#a9b6c4}
+.months a.has i{color:var(--accent)}
+.publish-cta{padding:12px 14px 16px}
+.publish-cta .btn{display:block;width:100%;padding:10px 0;font-size:14px}
+.recent{padding:4px 12px 12px}
+.recent a{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed #eef2f6}
+.recent a:last-child{border-bottom:0}
+.recent .d{flex:0 0 46px;text-align:center;background:var(--blue-l);border-radius:4px;padding:3px 0;height:fit-content}
+.recent .d b{display:block;font-family:"Noto Serif SC",serif;font-size:17px;color:var(--blue);line-height:1.1}
+.recent .d i{font-style:normal;font-size:10.5px;color:var(--muted)}
+.recent .t{font-size:12.8px;line-height:1.45;color:#2f4154}
+.recent .t em{font-style:normal;display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
+/* 页码 */
+.pager{display:flex;align-items:center;gap:6px;padding:14px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.pager .sp{flex:1}
+.pager a,.pager span.pg{border:1px solid var(--line);background:#fff;border-radius:4px;padding:3px 9px;color:#41556a;min-width:30px;text-align:center}
+.pager a:hover{border-color:#bcd4ea;color:var(--blue);background:var(--blue-l)}
+.pager .cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager .disabled{opacity:.45;pointer-events:none}
+
+/* 筛选条 */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid #eef2f6;background:#fbfcfe}
+.filters label{font-size:12.5px;color:var(--muted)}
+.filters input,.filters select{border:1px solid var(--line);border-radius:4px;padding:5px 8px;background:#fff;color:var(--ink);outline:none}
+.filters input:focus,.filters select:focus{border-color:#a9c8e4;box-shadow:0 0 0 3px rgba(15,76,129,.07)}
+.filters .grow{flex:1}
+
+/* 页头 */
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.phead h1{font-family:"Noto Serif SC",serif;font-size:23px;color:var(--blue-d)}
+.phead .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.phead .sub b{color:var(--accent);font-family:"Noto Serif SC",serif}
+.phead .sub b.g{color:var(--blue)}
+
+/* ---------- 详情页 ---------- */
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px;align-items:start}
+.dbanner{border-radius:calc(var(--radius) + 2px);padding:30px 34px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+.dbanner::after{content:"";position:absolute;right:-50px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.dbanner .k{font-size:12px;letter-spacing:2px;opacity:.82;margin-bottom:8px}
+.dbanner h1{font-size:26px;color:#fff;line-height:1.4;max-width:820px}
+.dbanner .en{font-size:13.5px;opacity:.85;margin-top:8px;max-width:820px}
+.dbanner .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13.5px}
+.dbanner .tag{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.article{padding:22px 26px 26px}
+.article h2{font-size:16.5px;color:var(--blue);margin:24px 0 10px;padding-left:10px;border-left:4px solid var(--blue)}
+.article h2:first-child{margin-top:0}
+.article p{color:#33465a;text-align:justify}
+.article .kv{width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:4px 0 16px}
+.article .kv th{width:110px;background:#f6f9fc;color:#5a6c7e;font-weight:400;border-bottom:1px solid #eef2f6}
+.article .kv td{border-bottom:1px solid #eef2f6;color:#2c3e50}
+.article .kv tr:last-child th,.article .kv tr:last-child td{border-bottom:0}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 6px}
+.topics .col{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.topics .col h4{background:#f6f9fc;color:#3d5164;font-size:13px;padding:7px 10px;border-bottom:1px solid #eef2f6;font-weight:500}
+.topics ul{margin:0;padding:8px 10px 10px 26px;color:#44576a;font-size:13px}
+.topics li{margin:2px 0}
+.article ol,.article ul.n{margin:6px 0 12px;padding-left:22px;color:#33465a}
+.article ol li,.article ul.n li{margin:4px 0}
+.quote{background:#f7fafd;border:1px dashed #d5e5f4;border-radius:6px;padding:12px 14px;font-size:13px;color:#42586c}
+
+.aside-card{padding:14px 16px 16px}
+.aside-card h3{font-size:14px;color:var(--blue);margin-bottom:10px}
+.facts{display:grid;gap:8px;font-size:13px}
+.facts div{display:flex;gap:8px}
+.facts span{color:var(--muted);flex:0 0 62px}
+.facts b{font-weight:500;color:#2c3e50}
+.form-row{margin-bottom:9px}
+.form-row label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.form-row input,.form-row select,.form-row textarea{
+  width:100%;border:1px solid var(--line);border-radius:5px;padding:7px 9px;background:#fff;outline:none;color:var(--ink);
+}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:#a9c8e4;box-shadow:0 0 0 3px rgba(15,76,129,.07)}
+.form-row textarea{resize:vertical;min-height:76px}
+.hint{font-size:12px;color:var(--muted)}
+.err{color:#c0392b;font-size:12px;margin-top:4px}
+.ok-box{background:#eef8f2;border:1px solid #cbe9d8;color:#1b6b46;border-radius:6px;padding:12px 14px;font-size:13px}
+.list-plain{display:flex;flex-direction:column;gap:10px}
+.list-plain a{display:block;font-size:13px;line-height:1.5;color:#2f4154;padding-bottom:9px;border-bottom:1px dashed #eef2f6}
+.list-plain a:last-child{border-bottom:0;padding-bottom:0}
+.list-plain a em{font-style:normal;display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+
+/* 月历页 */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.mgrid a{border:1px solid var(--line);border-radius:7px;padding:12px;background:#fbfcfe}
+.mgrid a:hover{border-color:#bcd4ea;background:var(--blue-l)}
+.mgrid .mm{font-family:"Noto Serif SC",serif;font-size:17px;color:var(--blue)}
+.mgrid .cc{font-size:12.5px;color:var(--muted);margin-top:2px}
+.mgrid a.has .cc{color:var(--accent)}
+
+/* 发布 / 我的 */
+.panel{padding:20px 24px 26px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.form-grid .full{grid-column:1/-1}
+.req::after{content:" *";color:#c0392b}
+.checks{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#3b4d60}
+.checks label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 16px;background:#fbfcfe;border-radius:8px 8px 0 0}
+.tabs button{border:0;background:transparent;padding:11px 14px;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:500}
+.empty{text-align:center;color:var(--muted);padding:48px 0;font-size:13.5px}
+.empty b{display:block;font-size:15px;color:#41556a;margin-bottom:6px}
+
+/* 文章页 */
+.post h1{font-family:"Noto Serif SC",serif;font-size:24px;color:var(--blue-d);margin-bottom:8px}
+.post .meta{color:var(--muted);font-size:12.5px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.post p{color:#33465a;text-align:justify;margin-bottom:12px}
+
+/* 页脚 */
+footer{background:#0d2a42;color:#b9c9d8;padding:26px 0 30px;margin-top:10px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;font-size:14px;margin-bottom:10px}
+footer a{color:#b9c9d8;font-size:12.8px;display:block;margin-bottom:6px}
+footer a:hover{color:#fff}
+footer .partners{display:flex;flex-wrap:wrap;gap:8px}
+footer .partners span{border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:4px 10px;font-size:12px;color:#cfe0ee}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:12px;color:#8ba2b6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* 提示条 */
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:#0d2a42;color:#fff;padding:10px 18px;border-radius:6px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:700px){
+  .tbl-wrap thead{display:none}
+  .tbl-wrap tbody tr{display:block;padding:11px 14px;border-bottom:1px solid #eef2f6}
+  .tbl-wrap tbody tr:hover{background:transparent}
+  .tbl-wrap tbody td{display:block;border:0;padding:2px 0}
+  .tbl-wrap tbody td.c-cat{display:none}
+  .tbl-wrap td.datecell{font-family:inherit;font-weight:400;font-size:12.5px;color:#5b6c7e}
+  .tbl-wrap td.datecell::before{content:"会议时间： ";color:#9aa8b6}
+  .tbl-wrap td.loccell::before{content:"会议地点： ";color:#9aa8b6}
+  html[lang="en"] .tbl-wrap td.datecell::before{content:"Date: "}
+  html[lang="en"] .tbl-wrap td.loccell::before{content:"Location: "}
+  .tbl-wrap tbody td.c-status{margin-top:5px}
+  .topsearch button{white-space:nowrap;flex:0 0 auto}
+}
+
+@media (max-width:1000px){
+  .home-grid,.detail-grid{grid-template-columns:1fr}
+  .topics{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .slides{height:230px}
+  .slide .abbr{font-size:34px}
+  .dbanner{padding:22px}
+  .dbanner h1{font-size:20px}
+  footer .wrap{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .topbar .wrap{height:auto;padding:10px 18px;flex-wrap:wrap;gap:8px}
+  .topbar .date{display:none}
+  .topsearch{margin-left:0;width:100%}
+  .topsearch input{width:100%}
+  .phead h1{font-size:19px}
+  .article{padding:16px}
+  .svc{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <span class="logo" id="brandLogo">科学<i>网</i></span>
+      <span class="chan" id="chanText">会议频道</span>
+    </a>
+    <span class="date" id="todayText"></span>
+    <form class="topsearch" id="searchForm" onsubmit="return false">
+      <input id="searchInput" type="search" placeholder="搜索会议名称、学科、地点…" autocomplete="off" />
+      <button type="submit" id="searchBtn">搜索</button>
+    </form>
+    <div class="langsw">
+      <button type="button" data-lang="zh" onclick="setLang('zh')">中文</button>
+      <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+<nav class="nav">
+  <div class="wrap" id="navBar"></div>
+</nav>
+<main class="page">
+  <div class="wrap" id="app"></div>
+</main>
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+
+/* ============ 1. 基础数据 ============ */
+const CATS = [
+  {id:2, name:'生命科学', en:'Life Sciences'},
+  {id:3, name:'地球科学', en:'Earth Sciences'},
+  {id:4, name:'化学科学', en:'Chemical Sciences'},
+  {id:5, name:'信息科学', en:'Information Sciences'},
+  {id:6, name:'数理科学', en:'Mathematics & Physics'},
+  {id:7, name:'医学科学', en:'Medical Sciences'},
+  {id:8, name:'工程材料', en:'Engineering & Materials'},
+  {id:9, name:'管理综合', en:'Management & Humanities'}
+];
+
+/* [id, 中文名, 英文名, 分类id, 开始, 结束, 地区, 城市, 检索, 主办, 截稿, 推荐, 浏览] */
+const RAWS = [
+[24102,'第三届生物医学工程与医疗器械国际学术会议（ICBEMD 2027）','The 3rd International Conference on Biomedical Engineering and Medical Devices',7,'2027-01-15','2027-01-17','辽宁','大连',['SPIE','EI','Scopus'],'大连理工大学医学部','2027-01-05',1,4821],
+[24038,'第六届计算机、人工智能与控制工程国际学术会议（CAICE 2027）','The 6th International Conference on Computer, Artificial Intelligence and Control Engineering',5,'2027-01-15','2027-01-17','广东','广州',['IEEE','EI','Scopus'],'西安电子科技大学','2026-12-30',1,9032],
+[24035,'第六届计算机应用与信息技术国际研讨会（ISCAIT 2027）','The 6th International Symposium on Computer Applications and Information Technology',5,'2027-01-15','2027-01-17','四川','成都',['IEEE','EI'],'电子科技大学','2027-01-02',1,5210],
+[24034,'2027年新一代智能通信与信号处理国际学术会议（NGICSP 2027）','2027 International Conference on Next-Generation Intelligent Communication and Signal Processing',5,'2027-01-15','2027-01-17','江苏','南京',['EI','Scopus'],'南京邮电大学','2026-12-28',0,4120],
+[24031,'2027年通信网络与人工智能国际学术会议（IC-CNAI 2027）','2027 International Conference on Communication Networks and Artificial Intelligence',5,'2027-01-22','2027-01-24','云南','昆明',['SPIE','EI'],'云南大学','2027-01-08',0,2870],
+[24100,'4月成都国际会议','Chengdu International Conference 2027',5,'2027-04-16','2027-04-18','四川','成都',['EI'],'成都信息工程大学','2027-03-20',0,1620],
+[24081,'2027年第十三届自动化、机器人与应用国际会议（ICARA 2027）','The 13th International Conference on Automation, Robotics and Applications',8,'2027-02-25','2027-02-27','法国','巴黎',['IEEE','EI','Scopus'],'IEEE Robotics and Automation Society','2027-01-20',1,6450],
+[24078,'2027年2月-3月国际学术盛会 · 名校院士加盟','International Academic Events in Feb-Mar 2027',5,'2027-02-17','2027-02-19','泰国','普吉岛',['EI','Scopus'],'多校联合主办','2027-01-15',0,3310],
+[24075,'2027年第十二届建筑材料与建造国际会议（ICBMC 2027）','The 12th International Conference on Building Materials and Construction',8,'2027-02-18','2027-02-21','香港','香港',['Springer','EI','Scopus'],'澳门科技大学、香港城市大学','2027-01-10',0,2240],
+[23794,'第六届人多能干细胞研究与治疗国际研讨会（PSConf 2026）','The 6th International Symposium on Human Pluripotent Stem Cell Research and Therapy',2,'2026-10-09','2026-10-11','北京','北京',[],'中国科学院动物研究所','2026-09-15',0,1980],
+[24072,'2026人工智能之旅大会','AI Journey 2026',5,'2026-11-26','2026-11-27','俄罗斯','莫斯科',[],'俄罗斯人工智能联盟','2026-11-01',0,1510],
+[24071,'2027年第九届计算与商业智能国际研讨会（ISCBI 2027）','The 9th International Symposium on Computational and Business Intelligence',5,'2027-02-26','2027-02-28','澳门','澳门',['IEEE','EI','Scopus'],'澳门圣若瑟大学','2027-01-18',1,3980],
+[24010,'第十届智能制造与自动化国际学术会议（IMA 2027）','The 10th International Conference on Intelligent Manufacturing and Automation',8,'2027-01-15','2027-01-17','海南','三亚',['IEEE','EI'],'海南大学','2026-12-29',0,3420],
+[24008,'第五届通信网络与机器学习国际学术会议（CNML 2027）','The 5th International Conference on Communication Networks and Machine Learning',5,'2027-01-15','2027-01-17','广东','深圳',['IEEE','EI'],'深圳大学','2027-01-02',0,3120],
+[24006,'第四届电力电子与人工智能国际学术会议（PEAI 2027）','The 4th International Conference on Power Electronics and Artificial Intelligence',8,'2027-01-08','2027-01-10','上海','上海',['IEEE','EI'],'上海电力大学','2026-12-20',0,2910],
+[24004,'第十二届金融创新与经济发展国际学术会议（ICFIED 2027）','The 12th International Conference on Financial Innovation and Economic Development',9,'2027-01-22','2027-01-24','广东','广州',['EI'],'广东财经大学','2027-01-05',0,2380],
+[24068,'第二届人工智能与数据挖掘国际学术会议（AIDM 2027）','The 2nd International Conference on Artificial Intelligence and Data Mining',5,'2027-03-12','2027-03-14','广西','桂林',['IEEE','EI'],'桂林航天工业学院','2027-02-20',0,2150],
+[24066,'第三届数字管理与信息技术国际会议（DMIT 2027）','The 3rd International Conference on Digital Management and Information Technology',9,'2027-02-26','2027-02-28','广东','广州',['ACM','EI'],'华南理工大学','2027-02-01',0,1870],
+[24064,'第十二届智能计算与信号处理国际学术会议（ICSP 2027）','The 12th International Conference on Intelligent Computing and Signal Processing',5,'2027-03-26','2027-03-28','重庆','重庆',['IEEE','EI'],'西南大学','2027-03-01',1,4530],
+[24062,'第二届进化算法与智能控制国际研讨会（ISEAIC 2027）','The 2nd International Symposium on Evolutionary Algorithms and Intelligent Control',5,'2027-02-26','2027-02-28','海南','三亚',['SPIE','EI'],'海南热带海洋学院','2027-01-30',0,1290],
+[24060,'第七届能源、动力与先进热力学系统国际会议（EPATS 2027）','The 7th International Conference on Energy, Power and Advanced Thermodynamic Systems',8,'2027-03-05','2027-03-07','辽宁','沈阳',['IEEE','EI'],'东北大学','2027-02-10',0,1760],
+[24057,'第十届大数据与应用统计国际学术研讨会（ISBDAS 2027）','The 10th International Symposium on Big Data and Applied Statistics',6,'2027-03-12','2027-03-14','广东','广州',['EI','Scopus'],'广州大学','2027-02-25',0,2010],
+[24056,'第八届计算机信息和大数据应用国际学术会议（CIBDA 2027）','The 8th International Conference on Computer Information and Big Data Applications',5,'2027-03-19','2027-03-21','湖北','武汉',['EI','Scopus'],'武汉理工大学','2027-02-28',0,2340],
+[24054,'第六届社会科学与人文艺术国际学术会议（SSHA 2027）','The 6th International Conference on Social Sciences and Humanities and Arts',9,'2027-01-22','2027-01-24','安徽','合肥',['EI'],'安徽理工大学','2027-01-05',0,1420],
+[24052,'2027年拓展现实、人机交互与人工智能国际学术会议（XHAI 2027）','2027 International Conference on Extended Reality, Human-Computer Interaction and AI',5,'2027-02-26','2027-02-28','黑龙江','哈尔滨',['SPIE','EI'],'哈尔滨工业大学','2027-02-01',0,1690],
+[24050,'第十届先进算法与控制工程国际学术会议（ICAACE 2027）','The 10th International Conference on Advanced Algorithms and Control Engineering',5,'2027-03-26','2027-03-28','浙江','杭州',['EI','Scopus'],'同济大学','2027-03-01',0,2560],
+[24048,'第九届IEEE通信、信息系统与计算机工程国际会议（IEEE-CISCE 2027）','The 9th IEEE International Conference on Communication, Information Systems and Computer Engineering',5,'2027-03-26','2027-03-28','广东','广州',['IEEE','EI','Scopus'],'IEEE 广州分会','2027-03-01',1,3620],
+[24046,'第二届先进制造与装备自动化学术会议（ICAMEA 2027）','The 2nd International Conference on Advanced Manufacturing and Equipment Automation',8,'2027-01-22','2027-01-24','江西','南昌',['EI'],'华东交通大学','2027-01-05',0,1120],
+[24044,'2027年智能电气系统与应用工程国际学术会议（SESAE 2027）','2027 International Conference on Smart Electrical Systems and Applied Engineering',8,'2027-01-14','2027-01-16','四川','成都',['EI','Scopus'],'四川大学','2026-12-30',0,1480],
+[24042,'第六届大数据经济与数字化管理国际学术会议（BDEDM 2027）','The 6th International Conference on Big Data Economy and Digital Management',9,'2027-01-22','2027-01-24','河南','郑州',['ACM','EI'],'郑州大学','2027-01-05',0,1310],
+[24040,'2027年智慧农林与智能技术国际学术会议（SAFIT 2027）','2027 International Conference on Smart Agriculture, Forestry and Intelligent Technology',2,'2027-01-15','2027-01-17','黑龙江','哈尔滨',['EI'],'东北林业大学','2026-12-31',0,980],
+[24030,'第六届遥感与测绘国际学术会议（RSSM 2027）','The 6th International Conference on Remote Sensing and Surveying and Mapping',3,'2027-01-15','2027-01-17','重庆','重庆',['SPIE','EI'],'重庆大学','2027-01-03',0,1650],
+[24028,'第三届人工智能、数字媒体技术与社会计算国际学术会议（ICAIDS 2027）','The 3rd International Conference on AI, Digital Media Technology and Social Computing',5,'2027-01-29','2027-01-31','海南','海口',['EI','Scopus'],'海南师范大学','2027-01-12',0,1240],
+[24025,'2027年机器人、自主智能与机器学习国际学术会议（RAIML 2027）','2027 International Conference on Robotics, Autonomous Intelligence and Machine Learning',5,'2027-03-05','2027-03-07','浙江','杭州',['IEEE','EI'],'浙江大学','2027-02-10',1,2890],
+[24024,'第六届应用力学与先进材料国际学术会议（ICAMAM 2027）','The 6th International Conference on Applied Mechanics and Advanced Materials',8,'2027-01-22','2027-01-24','山东','济南',['EI','Scopus'],'山东大学','2027-01-08',0,1370],
+[24022,'第三届计算机视觉研究进展与应用国际学术会议（ACVRA 2027）','The 3rd International Conference on Advances in Computer Vision Research and Applications',5,'2027-01-22','2027-01-24','湖北','武汉',['EI','Scopus'],'武汉理工大学','2027-01-06',0,2120],
+[24020,'第三届电力电子技术与电网系统国际学术会议（PETGS 2027）','The 3rd International Conference on Power Electronics Technology and Grid Systems',8,'2027-01-15','2027-01-17','福建','厦门',['SPIE','EI'],'仰恩大学','2027-01-02',0,1030],
+[24018,'2027年功能材料与应用工程国际学术会议（FMATE 2027）','2027 International Conference on Functional Materials and Applied Engineering',8,'2027-01-13','2027-01-15','四川','成都',['EI'],'西北工业大学','2026-12-25',0,1190],
+[24016,'第二届机器人感知与智能控制国际学术会议（RPIC 2027）','The 2nd International Conference on Robotic Perception and Intelligent Control',8,'2027-01-22','2027-01-24','日本','东京',['IEEE','EI'],'浙江大学、东京工业大学','2027-01-05',0,1820],
+[24014,'第二届光学、物理学与电子信息国际学术会议（OPEI 2027）','The 2nd International Conference on Optics, Physics and Electronic Information',6,'2027-01-15','2027-01-17','山东','青岛',['SPIE','EI'],'中国海洋大学','2026-12-30',0,1130],
+[24012,'第二届电气工程、智能控制与人工智能国际学术会议（EEICAI 2027）','The 2nd International Conference on Electrical Engineering, Intelligent Control and AI',8,'2027-01-08','2027-01-10','泰国','曼谷',['EI','Scopus'],'亚洲理工学院','2026-12-20',0,1260],
+[24002,'第四届信息化教育与计算机技术国际学术会议（IECA 2027）','The 4th International Conference on Information Education and Computer Technology',5,'2027-01-15','2027-01-17','广东','广州',['EI'],'华南师范大学','2026-12-31',0,1460],
+[24000,'第三届数字化教育与信息技术国际学术会议（DEIT 2027）','The 3rd International Conference on Digital Education and Information Technology',5,'2027-01-22','2027-01-24','云南','昆明',['ACM','EI'],'湖南师范大学','2027-01-06',0,1080],
+[23997,'第四届遥感技术与测量测绘国际学术会议（RSTSM 2027）','The 4th International Conference on Remote Sensing Technology and Surveying and Mapping',3,'2027-02-26','2027-02-28','四川','成都',['EI','Scopus'],'西南交通大学','2027-02-01',0,940],
+[23996,'第三届生成式人工智能与数字媒体国际学术会议（GADM 2027）','The 3rd International Conference on Generative AI and Digital Media',5,'2027-02-26','2027-02-28','云南','昆明',['SPIE','EI'],'昆明理工大学','2027-02-01',1,1970],
+[23994,'第四届智慧城市与信息系统国际学术会议（ICSCIS 2027）','The 4th International Conference on Smart Cities and Information Systems',5,'2027-01-22','2027-01-24','马来西亚','吉隆坡',['EI','Scopus'],'马来亚大学','2027-01-05',0,880],
+[23992,'第三届人工智能与计算智能国际学术会议（AICI 2027）','The 3rd International Conference on Artificial Intelligence and Computational Intelligence',5,'2027-01-08','2027-01-10','海南','三亚',['ACM','EI'],'海南大学','2026-12-22',0,1020],
+[23991,'第二届深度学习与神经网络国际学术会议（DLNN 2026）','The 2nd International Conference on Deep Learning and Neural Networks',5,'2026-12-11','2026-12-13','湖北','武汉',['IEEE','EI'],'华中科技大学','2026-11-25',0,1730],
+[23988,'1月三亚国际会议','Sanya International Conference in January 2027',5,'2027-01-08','2027-01-10','海南','三亚',['EI'],'多校联合主办','2026-12-20',0,760],
+[23974,'2026义乌人工智能出海发展大会','2026 Yiwu AI Globalization Development Conference',9,'2026-11-20','2026-11-21','浙江','义乌',[],'义乌市人民政府','2026-11-10',0,1310],
+[23966,'第五届材料科学与智能制造国际学术会议（MSIM 2027）','The 5th International Conference on Materials Science and Intelligent Manufacturing',8,'2027-01-19','2027-01-21','湖北','武汉',['EI','Scopus'],'武汉理工大学','2027-01-03',0,1150],
+[23964,'2027年第七届消费电子与计算机工程国际学术会议（ICCECE 2027）','2027 the 7th International Conference on Consumer Electronics and Computer Engineering',5,'2027-01-15','2027-01-17','湖南','湘潭',['IEEE','EI'],'湘潭大学','2026-12-31',1,2640],
+[23962,'第七届神经网络、信息与通信工程国际学术会议（NNICE 2027）','The 7th International Conference on Neural Networks, Information and Communication Engineering',5,'2027-01-20','2027-01-22','广东','广州',['IEEE','EI'],'广东工业大学','2027-01-03',0,1390],
+[23958,'第六届算法、微芯片与网络应用国际会议（AMNA 2027）','The 6th International Conference on Algorithms, Microchips and Network Applications',5,'2027-01-22','2027-01-24','陕西','西安',['SPIE','EI'],'西安邮电大学','2027-01-06',0,1070],
+[23956,'第六届大数据、信息与计算机网络国际学术会议（BDICN 2027）','The 6th International Conference on Big Data, Information and Computer Networks',5,'2027-01-15','2027-01-17','贵州','贵阳',['EI','Scopus'],'贵州大学','2026-12-30',0,1340],
+[23952,'第二届人工智能与控制国际学术会议（CAIC 2027）','The 2nd International Conference on Artificial Intelligence and Control',5,'2027-01-22','2027-01-24','海南','三亚',['SPIE','EI'],'三亚学院','2027-01-05',0,910],
+[23950,'第二届人工智能、自主系统与航空航天国际学术会议（AIAS 2027）','The 2nd International Conference on AI, Autonomous Systems and Aerospace',5,'2027-01-08','2027-01-10','江苏','南京',['EI','Scopus'],'南京航空航天大学','2026-12-20',0,1580],
+[23946,'2027年人工智能、智能系统与信息安全国际学术会议（AISIS 2027）','2027 International Conference on AI, Intelligent Systems and Information Security',5,'2027-01-29','2027-01-31','黑龙江','哈尔滨',['ACM','EI'],'哈尔滨工程大学','2027-01-10',0,990],
+[23940,'第六届电子信息工程与数据处理国际学术会议（EIEDP 2027）','The 6th International Conference on Electronic Information Engineering and Data Processing',5,'2027-01-15','2027-01-17','福建','厦门',['SPIE','EI'],'香港理工大学','2026-12-31',0,1210],
+[23925,'2027年第19届机器学习与计算国际会议（ICMLC 2027）','2027 the 19th International Conference on Machine Learning and Computing',5,'2027-02-26','2027-03-01','广东','深圳',['IEEE','EI','Scopus'],'香港中文大学（深圳）、深圳河套学院','2027-01-20',1,3360],
+[23924,'第三届AI FOR ENGINEERING大会','The 3rd AI for Engineering Conference',5,'2026-11-13','2026-11-15','浙江','杭州',[],'浙江大学','2026-10-30',0,1120],
+[23885,'美国化学会首届国际科学成就奖揭晓','ACS International Science Achievement Award',4,'2026-10-28','2026-10-28','辽宁','大连',[],'美国化学会','2026-10-01',0,860],
+[22473,'2026年国内 / 国际精品会议推荐','Selected International Conferences 2026',9,'2026-01-01','2026-12-31','广东','广州',['EI'],'科学网会议频道','2026-12-01',0,5620],
+[23980,'2026年第二届国际电力与可持续能源技术大会（PSETC 2026）','2026 the 2nd International Conference on Power and Sustainable Energy Technology',8,'2026-11-13','2026-11-15','新加坡','新加坡',['IEEE','EI'],'南洋理工大学','2026-10-20',0,1430],
+[23978,'第九届机器学习与自然语言处理国际会议（MLNLP 2026）','The 9th International Conference on Machine Learning and Natural Language Processing',5,'2026-12-26','2026-12-28','福建','厦门',['IEEE','EI'],'集美大学','2026-12-01',0,1870],
+[23976,'2026年第二届国际数据科学与智能系统会议（DSIS 2026）','2026 the 2nd International Conference on Data Science and Intelligent Systems',5,'2026-11-20','2026-11-22','浙江','杭州',['IEEE','EI'],'浙江理工大学','2026-10-30',0,1540],
+[23973,'2026第十九届计算智能与设计国际会议（ISCID 2026）','The 19th International Symposium on Computational Intelligence and Design',5,'2026-12-19','2026-12-20','浙江','杭州',['IEEE','EI'],'浙江大学','2026-11-20',0,1680],
+[23777,'2026年介科学与过程工程论坛','2026 Forum on Mesoscience and Process Engineering',4,'2026-10-23','2026-10-25','北京','北京',[],'中国科学院过程工程研究所','2026-09-30',0,780],
+[23767,'第三届中非绿色能源科技创新合作论坛','The 3rd China-Africa Green Energy Science and Technology Innovation Forum',3,'2026-10-23','2026-10-25','山东','青岛',[],'中国科学技术交流中心','2026-09-20',0,690],
+[23765,'第四届全国生命健康研究生学术论坛','The 4th National Graduate Forum on Life and Health',2,'2026-12-11','2026-12-13','广东','深圳',[],'深圳理工大学','2026-11-15',0,930],
+[23657,'国际人工智能大会（IAIC 2027）','International Artificial Intelligence Conference 2027',5,'2027-01-14','2027-01-17','马来西亚','吉隆坡',[],'亚太人工智能学会','2026-12-15',0,1460],
+[25001,'2027年全国有机化学学术研讨会','National Symposium on Organic Chemistry 2027',4,'2027-04-09','2027-04-11','江苏','南京',[],'中国化学会有机化学专业委员会','2027-03-10',0,640],
+[25002,'2027催化科学与能源材料国际论坛','2027 International Forum on Catalysis Science and Energy Materials',4,'2027-05-14','2027-05-16','北京','北京',['EI'],'清华大学','2027-04-15',0,720],
+[25003,'2027年全国统计与数据科学年会','National Annual Meeting on Statistics and Data Science 2027',6,'2027-06-18','2027-06-20','上海','上海',[],'中国现场统计研究会','2027-05-20',0,810],
+[25004,'2027低维物理与量子材料研讨会','2027 Workshop on Low-Dimensional Physics and Quantum Materials',6,'2027-07-09','2027-07-11','安徽','合肥',[],'中国科学技术大学','2027-06-10',0,530],
+[25005,'2027全国生态学大会','National Congress of Ecology 2027',2,'2027-08-13','2027-08-16','云南','昆明',[],'中国生态学学会','2027-07-10',0,760],
+[25006,'2027中国肿瘤精准治疗大会','2027 China Congress on Precision Oncology',7,'2027-09-17','2027-09-19','广东','广州',[],'中国抗癌协会','2027-08-20',0,890],
+[25007,'2027全国大气科学青年学者论坛','2027 National Young Scholars Forum on Atmospheric Science',3,'2027-10-22','2027-10-24','江苏','南京',[],'南京大学大气科学学院','2027-09-25',0,470],
+[25008,'2027中国土木工程智能建造大会','2027 China Congress on Intelligent Construction in Civil Engineering',8,'2027-11-12','2027-11-14','湖北','武汉',[],'中国土木工程学会','2027-10-15',0,690],
+[25009,'2027数字化转型与组织创新论坛','2027 Forum on Digital Transformation and Organizational Innovation',9,'2027-12-03','2027-12-05','上海','上海',[],'复旦大学管理学院','2027-11-05',0,520],
+[25010,'2027年机器人与智能制造国际会议（RIM 2027）','2027 International Conference on Robotics and Intelligent Manufacturing',8,'2027-05-21','2027-05-23','广东','深圳',['IEEE','EI'],'哈尔滨工业大学（深圳）','2027-04-20',0,730],
+[25011,'2027年海洋科学与气候变化国际研讨会（OSCC 2027）','2027 International Symposium on Ocean Science and Climate Change',3,'2027-06-04','2027-06-06','山东','青岛',['EI'],'中国海洋大学','2027-05-05',0,610],
+[25012,'2027年生物信息学与精准医学国际会议（BIPM 2027）','2027 International Conference on Bioinformatics and Precision Medicine',2,'2027-03-19','2027-03-21','上海','上海',['IEEE','EI'],'上海交通大学','2027-02-20',0,840]
+];
+
+/* __CRAWLED_START__ */
+/* generated by crawler/build.mjs — do not edit by hand */
+const SYNCED_AT = "2026-12-19 07:30";
+const CRAWLED = [
+[80001,"第八届国际女性健康、产科与儿科护理会议(WHOPC 2027)","",7,"2027-01-08","2027-01-10","海南","海口·三亚",["EI"],"","",0,1397,"https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23981","sciencenet","2026-12-19"],
+[80002,"第八届公共卫生与预防医学国际研讨会 (PHPM 2027)","",7,"2027-01-08","2027-01-08","海南","海口·三亚",["EI"],"","",0,1534,"https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23982","sciencenet","2026-12-19"],
+[80003,"第六届新兴传染病与全球健康国际会议 (EIDGH 2027)","",7,"2027-01-08","2027-01-10","海南","海口·三亚",["EI"],"","",0,1671,"https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23985","sciencenet","2026-12-19"],
+[80004,"2026年生物与医学工程国际研讨会(CBME 2026)","",7,"2026-12-04","2026-12-06","海南","海口·三亚",["EI"],"","",0,1808,"https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23638","sciencenet","2026-12-19"],
+[80005,"第十二届植物学国际研讨会(CB 2026)","",2,"2026-12-04","2026-12-06","海南","海口·三亚",["EI"],"","",0,1945,"https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23639","sciencenet","2026-12-19"],
+[80006,"PSET--SCI 2027","2027 6th International Conference on Power Systems and Electrical Technology (PSET 2027)--SCI",8,"2027-08-03","2027-08-06","Japan","Kyoto",["EI"],"","2028-04-10",0,2082,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204994","wikicfp","2026-12-19"],
+[80007,"ICCS 2027","2027 9th International Conference on Circuits and Systems (ICCS 2027)",5,"2027-07-30","2027-08-02","China","Qingdao",["EI"],"","2028-03-25",0,2219,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204993","wikicfp","2026-12-19"],
+[80008,"ISCMI--EI 2027","2027 14th International Conference on Soft Computing & Machine Intelligence (ISCMI 2027)",5,"2027-09-21","2027-09-23","Fiji","Nadi",["EI"],"","2028-04-25",0,2356,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204991","wikicfp","2026-12-19"],
+[80009,"WSAI 2027","2027 8th World Symposium on Artificial Intelligence (WSAI 2027)",5,"2027-07-16","2027-07-18","China","Haikou",["EI"],"","2028-02-20",0,2493,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204989","wikicfp","2026-12-19"],
+[80010,"ACMLC--EI 2027","2027 9th Asia Conference on Machine Learning and Computing (ACMLC 2027)",5,"2027-07-23","2027-07-25","China","Suzhou",["EI"],"","2028-01-25",0,2630,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204987","wikicfp","2026-12-19"],
+[80011,"ICSED--EI 2027","2027 9th International Conference on Software Engineering and Development (ICSED 2027)",8,"2027-11-12","2027-11-14","China","Xiamen",["EI"],"","2028-05-30",0,2767,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204985","wikicfp","2026-12-19"],
+[80012,"ICEMI--EI 2027","2027 14th International Conference on Education and Management Innovation (ICEMI 2027)",9,"2027-08-04","2027-08-06","Japan","Tokyo",["EI"],"","2028-03-05",0,304,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204983","wikicfp","2026-12-19"],
+[80013,"ICIME--EI 2027","2027 15th International Conference on Information Management and Engineering (ICIME 2027)",8,"2027-07-09","2027-07-11","South Korea","Seoul",["EI"],"","2028-01-15",0,441,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204981","wikicfp","2026-12-19"],
+[80014,"ICACR--EI 2027","2027 11th International Conference on Automation, Control and Robotics (ICACR 2027)",8,"2027-11-19","2027-11-21","China","Xi'an",["EI"],"","2028-07-01",0,578,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204979","wikicfp","2026-12-19"],
+[80015,"ICEMCI 2027","2027 9th International Conference on Economic Management and Cultural Industry",9,"2027-02-26","2027-02-28","China","Changsha",["EI"],"","2027-01-26",0,715,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204975","wikicfp","2026-12-19"],
+[80016,"KES 2027","31st International Conference on Knowledge-Based and Intelligent Information & Engineering Systems",8,"2027-09-06","2027-09-08","Sweden","Stockholm",["EI"],"","2027-03-29",0,852,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204973","wikicfp","2026-12-19"],
+[80017,"BDHI 2027","7th International Conference on Big Data & Health Informatics",5,"2027-01-23","2027-01-24","Switzerland","Zurich",["EI"],"","2026-12-19",0,989,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=192723","wikicfp","2026-12-19"],
+[80018,"SCM 2026","9th International Conference on Soft Computing, Control and Mathematics",6,"2026-12-30","2026-12-31","Virtual Conference","Virtual Conference",["EI"],"","2026-12-19",0,1126,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191360","wikicfp","2026-12-19"],
+[80019,"NGNCT 2026","12th International Conference on Next Generation Networks and Communication Technologies",5,"2026-12-26","2026-12-27","UAE","Dubai",["EI"],"","2026-12-19",0,1263,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=201716","wikicfp","2026-12-19"],
+[80020,"EDUAI 2026","3rd International Conference on Education and Artificial Intelligence",9,"2026-12-30","2026-12-31","Virtual Conference","Virtual Conference",["EI"],"","2026-12-19",0,1400,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191434","wikicfp","2026-12-19"],
+[80021,"CCITT 2027","6th International Conference on Computing and Information Technology Trends",5,"2027-03-30","2027-03-31","Virtual Conference","Virtual Conference",["EI"],"","2026-12-19",0,1537,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=195488","wikicfp","2026-12-19"],
+[80022,"IOTSEC 2026","3rd International Conference on IoT & Information Security",5,"2026-12-30","2026-12-31","Virtual Conference","Virtual Conference",["EI"],"","2026-12-19",0,1674,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191479","wikicfp","2026-12-19"],
+[80023,"SECURE-AGRO 2027","2nd International Workshop on Cybersecure, Reliable, and Equitable Smart Agriculture (SECURE-AGRO 2027)",2,"2027-05-24","2027-05-27","Canada","Toronto",["EI"],"","2027-03-15",0,1811,"http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205000","wikicfp","2026-12-19"]
+];
+/* __CRAWLED_END__ */
+
+/* ============ 2. 数据加工 ============ */
+const pad2 = n => String(n).padStart(2,'0');
+const isoOf = d => d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+const TODAY = isoOf(new Date());
+function addDays(dateStr,n){
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return isoOf(d);
+}
+function fmtCN(s){
+  const p = s.split('-');
+  return p[0] + '年' + (+p[1]) + '月' + (+p[2]) + '日';
+}
+function fmtShort(s){
+  const p = s.split('-');
+  return (+p[1]) + '月' + (+p[2]) + '日';
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* 地名 / 机构英文名：用于英文界面显示，缺省回退原文 */
+const PLACES = {
+  '北京':'Beijing','上海':'Shanghai','天津':'Tianjin','重庆':'Chongqing',
+  '辽宁':'Liaoning','大连':'Dalian','沈阳':'Shenyang',
+  '广东':'Guangdong','广州':'Guangzhou','深圳':'Shenzhen','深圳河套':'Shenzhen Hetao',
+  '四川':'Sichuan','成都':'Chengdu','江苏':'Jiangsu','南京':'Nanjing',
+  '云南':'Yunnan','昆明':'Kunming','贵州':'Guizhou','贵阳':'Guiyang',
+  '海南':'Hainan','三亚':'Sanya','海口':'Haikou','浙江':'Zhejiang','杭州':'Hangzhou',
+  '湖北':'Hubei','武汉':'Wuhan','湖南':'Hunan','长沙':'Changsha','湘潭':'Xiangtan',
+  '山东':'Shandong','济南':'Jinan','青岛':'Qingdao','福建':'Fujian','厦门':'Xiamen',
+  '安徽':'Anhui','合肥':'Hefei','江西':'Jiangxi','南昌':'Nanchang',
+  '陕西':'Shaanxi','西安':'Xi\'an','河南':'Henan','郑州':'Zhengzhou',
+  '河北':'Hebei','山西':'Shanxi','吉林':'Jilin','黑龙江':'Heilongjiang','哈尔滨':'Harbin',
+  '广西':'Guangxi','桂林':'Guilin','内蒙古':'Inner Mongolia','甘肃':'Gansu','宁夏':'Ningxia',
+  '新疆':'Xinjiang','青海':'Qinghai','西藏':'Tibet','香港':'Hong Kong','澳门':'Macao',
+  '台湾':'Taiwan','新加坡':'Singapore','马来西亚':'Malaysia','吉隆坡':'Kuala Lumpur',
+  '泰国':'Thailand','曼谷':'Bangkok','普吉岛':'Phuket','日本':'Japan','东京':'Tokyo',
+  '韩国':'South Korea','法国':'France','巴黎':'Paris','英国':'UK','伦敦':'London',
+  '德国':'Germany','美国':'USA','俄罗斯':'Russia','莫斯科':'Moscow','澳大利亚':'Australia'
+};
+const ORGS = {
+  '西安电子科技大学':'Xidian University',
+  '电子科技大学':'University of Electronic Science and Technology of China',
+  '南京邮电大学':'Nanjing University of Posts and Telecommunications',
+  '云南大学':'Yunnan University',
+  '成都信息工程大学':'Chengdu University of Information Technology',
+  '多校联合主办':'Jointly organized by multiple universities',
+  '澳门科技大学、香港城市大学':'Macau UST & City University of Hong Kong',
+  '中国科学院动物研究所':'Institute of Zoology, Chinese Academy of Sciences',
+  '俄罗斯人工智能联盟':'Russian AI Alliance',
+  '澳门圣若瑟大学':'University of Saint Joseph, Macao',
+  '海南大学':'Hainan University',
+  '深圳大学':'Shenzhen University',
+  '上海电力大学':'Shanghai University of Electric Power',
+  '广东财经大学':'Guangdong University of Finance and Economics',
+  '桂林航天工业学院':'Guilin University of Aerospace Technology',
+  '华南理工大学':'South China University of Technology',
+  '西南大学':'Southwest University',
+  '海南热带海洋学院':'Hainan Tropical Ocean University',
+  '东北大学':'Northeastern University',
+  '广州大学':'Guangzhou University',
+  '武汉理工大学':'Wuhan University of Technology',
+  '安徽理工大学':'Anhui University of Science and Technology',
+  '哈尔滨工业大学':'Harbin Institute of Technology',
+  '哈尔滨工业大学（深圳）':'Harbin Institute of Technology, Shenzhen',
+  '同济大学':'Tongji University',
+  'IEEE 广州分会':'IEEE Guangzhou Section',
+  '华东交通大学':'East China Jiaotong University',
+  '四川大学':'Sichuan University',
+  '郑州大学':'Zhengzhou University',
+  '东北林业大学':'Northeast Forestry University',
+  '重庆大学':'Chongqing University',
+  '海南师范大学':'Hainan Normal University',
+  '浙江大学':'Zhejiang University',
+  '浙江大学、东京工业大学':'Zhejiang University & Tokyo Institute of Technology',
+  '山东大学':'Shandong University',
+  '仰恩大学':'Yang-En University',
+  '西北工业大学':'Northwestern Polytechnical University',
+  '中国海洋大学':'Ocean University of China',
+  '亚洲理工学院':'Asian Institute of Technology',
+  '华南师范大学':'South China Normal University',
+  '湖南师范大学':'Hunan Normal University',
+  '西南交通大学':'Southwest Jiaotong University',
+  '昆明理工大学':'Kunming University of Science and Technology',
+  '马来亚大学':'Universiti Malaya',
+  '华中科技大学':'Huazhong University of Science and Technology',
+  '湘潭大学':'Xiangtan University',
+  '广东工业大学':'Guangdong University of Technology',
+  '西安邮电大学':'Xi\'an University of Posts and Telecommunications',
+  '贵州大学':'Guizhou University',
+  '三亚学院':'University of Sanya',
+  '南京航空航天大学':'Nanjing University of Aeronautics and Astronautics',
+  '哈尔滨工程大学':'Harbin Engineering University',
+  '香港理工大学':'The Hong Kong Polytechnic University',
+  '香港中文大学（深圳）、深圳河套学院':'CUHK-Shenzhen & Shenzhen Hetao College',
+  '美国化学会':'American Chemical Society',
+  '科学网会议频道':'ScienceNet Meetings',
+  '南洋理工大学':'Nanyang Technological University',
+  '集美大学':'Jimei University',
+  '浙江理工大学':'Zhejiang Sci-Tech University',
+  '中国科学院过程工程研究所':'Institute of Process Engineering, CAS',
+  '中国科学技术交流中心':'China Science and Technology Exchange Center',
+  '深圳理工大学':'Shenzhen University of Advanced Technology',
+  '亚太人工智能学会':'Asia-Pacific AI Association',
+  '中国化学会有机化学专业委员会':'Organic Chemistry Committee, Chinese Chemical Society',
+  '清华大学':'Tsinghua University',
+  '中国现场统计研究会':'Chinese Association for Applied Statistics',
+  '中国科学技术大学':'University of Science and Technology of China',
+  '中国生态学学会':'Ecological Society of China',
+  '中国抗癌协会':'Chinese Anti-Cancer Association',
+  '南京大学大气科学学院':'School of Atmospheric Sciences, Nanjing University',
+  '中国土木工程学会':'China Civil Engineering Society',
+  '复旦大学管理学院':'School of Management, Fudan University',
+  '上海交通大学':'Shanghai Jiao Tong University',
+  '大连理工大学医学部':'Faculty of Medicine, Dalian University of Technology',
+  'IEEE Robotics and Automation Society':'IEEE Robotics and Automation Society'
+};
+
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const L = (zh, en) => state.lang === 'en' ? en : zh;
+function pname(x){ if(!x) return ''; return state.lang === 'en' ? (PLACES[x] || x) : x; }
+function oname(x){ if(!x) return ''; return state.lang === 'en' ? (ORGS[x] || x) : x; }
+function catName(cid){
+  const c = CATS.find(x=>x.id === cid);
+  if(!c) return L('其他','Other');
+  return state.lang === 'en' ? c.en : c.name;
+}
+function confTitle(c){
+  const noZh = !/[\u4e00-\u9fa5]/.test(c.title || '');
+  if(state.lang === 'en') return c.en || c.title;
+  return (noZh && c.en) ? c.en : c.title;
+}
+function confSub(c){ return state.lang === 'en' ? c.title : (c.en || ''); }
+function dEn(s){
+  const d = new Date(s + 'T00:00:00');
+  return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+function dfmt(s){ return state.lang === 'en' ? dEn(s) : fmtCN(s); }
+function drange(c){
+  if(state.lang !== 'en') return c.start === c.end ? fmtCN(c.start) : fmtCN(c.start) + ' – ' + fmtCN(c.end);
+  const a = new Date(c.start + 'T00:00:00'), b = new Date(c.end + 'T00:00:00');
+  if(a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth())
+    return MON[a.getMonth()] + ' ' + a.getDate() + '–' + b.getDate() + ', ' + a.getFullYear();
+  if(a.getFullYear() === b.getFullYear())
+    return MON[a.getMonth()] + ' ' + a.getDate() + ' – ' + MON[b.getMonth()] + ' ' + b.getDate() + ', ' + b.getFullYear();
+  return dEn(c.start) + ' – ' + dEn(c.end);
+}
+const GRADS = [
+  'linear-gradient(135deg,#0d3c66 0%,#16659f 55%,#2a8fc4 100%)',
+  'linear-gradient(135deg,#123a5c 0%,#1b5f7a 60%,#2a8f7f 100%)',
+  'linear-gradient(135deg,#2b2350 0%,#4a3a86 55%,#7a5fb8 100%)',
+  'linear-gradient(135deg,#4a2418 0%,#8a4527 55%,#c1703a 100%)',
+  'linear-gradient(135deg,#0f2f45 0%,#1d4f6b 55%,#4a7f95 100%)',
+  'linear-gradient(135deg,#20343f 0%,#3c5a5f 55%,#6b8a80 100%)',
+  'linear-gradient(135deg,#3a1220 0%,#6d2138 55%,#a83c52 100%)',
+  'linear-gradient(135deg,#173a2c 0%,#266349 55%,#3f9070 100%)'
+];
+
+function abbrOf(title,en){
+  let m = title.match(/[（(]([A-Za-z][A-Za-z0-9\-\s]{1,14}?)\s*20\d\d[）)]/);
+  if(m) return m[1].trim().replace(/\s+/g,' ');
+  if(/CAICE/.test(title)) return 'CAICE';
+  const words = (en||'').replace(/^(The|A|An|20\d\d)\s+/i,'').split(/\s+/).filter(w=>/^[A-Z]/.test(w));
+  if(words.length >= 2) return words.slice(0,4).map(w=>w[0]).join('');
+  return 'CONF';
+}
+
+function norm(r,i){
+  const c = {
+    id:r[0], title:r[1], en:r[2], cid:r[3], start:r[4], end:r[5],
+    loc:r[6], city:r[7], idx:r[8]||[], org:r[9], deadline:r[10],
+    hot:!!r[11], views:r[12],
+    url:r[13]||'', source:r[14]||'', added:r[15]||''
+  };
+  c.abbr = abbrOf(c.title, c.en);
+  c.grad = GRADS[i % GRADS.length];
+  c.posted = c.added || addDays(c.start, -42);
+  c.ymStart = c.start.slice(0,7);
+  return c;
+}
+const DATA = RAWS.map(norm).concat(CRAWLED.map(norm));
+
+/* ============ 3. 存储：发布 / 报名 / 收藏 ============ */
+const K_CONF = 'sn_conf_v1', K_REG = 'sn_reg_v1', K_FAV = 'sn_fav_v1';
+function load(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function save(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){ toast(L('本地存储不可用，数据未保存','Local storage is unavailable; your changes were not saved.')); }
+}
+function userConfs(){ return load(K_CONF, []); }
+function regs(){ return load(K_REG, []); }
+function favs(){ return load(K_FAV, []); }
+function allConfs(){ return userConfs().concat(DATA); }
+function findConf(id){
+  id = String(id);
+  return allConfs().find(c => String(c.id) === id);
+}
+function catOf(cid){ return CATS.find(c=>c.id === cid); }
+function isFav(id){ return favs().some(x=>String(x) === String(id)); }
+function statusInfo(c){
+  if(c.end < TODAY) return {key:'ended', cls:'soft'};
+  if(c.deadline && c.deadline >= TODAY) return {key:'open', cls:'ei'};
+  if(c.start >= TODAY) return {key:'upcoming', cls:'new'};
+  return {key:'ongoing', cls:'new'};
+}
+function statusLabel(c){
+  const k = statusInfo(c).key;
+  const map = {ended:['已结束','Ended'], open:['征稿中','Call open'], upcoming:['即将召开','Upcoming'], ongoing:['进行中','Ongoing']};
+  return L(map[k][0], map[k][1]);
+}
+function statusTag(c){
+  const s = statusInfo(c);
+  return `<span class="tag ${s.cls}">${statusLabel(c)}</span>`;
+}
+function tagHtml(c){
+  let h = '';
+  if(c.idx.indexOf('IEEE') > -1) h += '<span class="tag ieee">IEEE</span>';
+  if(c.idx.indexOf('EI') > -1) h += '<span class="tag ei">EI</span>';
+  if(c.idx.indexOf('Scopus') > -1) h += '<span class="tag sc">Scopus</span>';
+  if(c.idx.indexOf('SPIE') > -1) h += '<span class="tag">SPIE</span>';
+  if(c.idx.indexOf('ACM') > -1) h += '<span class="tag">ACM</span>';
+  if(c.idx.indexOf('Springer') > -1) h += '<span class="tag">Springer</span>';
+  if(c.source) h += `<span class="tag src" title="${esc(sourceLabel(c.source))}">${L('自动收录','Auto-collected')}</span>`;
+  return h;
+}
+
+/* ============ 4. 通用组件 ============ */
+const app = document.getElementById('app');
+const $id = s => document.getElementById(s);
+const state = { lang:'zh', homeSort:'time', calYear:2026, myTab:'publish' };
+const K_LANG = 'sn_lang';
+let toastTimer = null;
+
+function toast(msg){
+  const t = $id('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+function setLang(lang){
+  state.lang = lang === 'en' ? 'en' : 'zh';
+  save(K_LANG, state.lang);
+  document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+  applyChrome();
+  render();
+}
+
+function applyChrome(){
+  const en = state.lang === 'en';
+  document.title = en ? 'ScienceNet · Meetings (clone demo)' : '科学网 · 会议频道（克隆演示）';
+  $id('brandLogo').innerHTML = en ? 'Science<i>Net</i>' : '科学<i>网</i>';
+  $id('chanText').textContent = en ? 'MEETINGS' : '会议频道';
+  $id('searchInput').placeholder = en ? 'Search conferences, fields, cities…' : '搜索会议名称、学科、地点…';
+  $id('searchBtn').textContent = en ? 'Search' : '搜索';
+  const d = new Date();
+  $id('todayText').textContent = en
+    ? d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'})
+    : d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日 星期' + ['日','一','二','三','四','五','六'][d.getDay()];
+  document.querySelectorAll('.langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang === state.lang));
+}
+
+function renderFooter(){
+  const en = state.lang === 'en';
+  const svc = [1,2,3,4,5].map(i => `<a href="#/service/${i}">${esc(pick(SERVICES[i].t))}</a>`).join('');
+  $id('foot').innerHTML = `
+    <div>
+      <h4>${en?'About':'关于本站'}</h4>
+      <p style="font-size:12.8px;line-height:1.8;margin:0 0 8px">
+        ${en
+          ? 'This page is an information-architecture and interaction clone of the ScienceNet Meetings channel (meeting.sciencenet.cn). It demonstrates conference aggregation, category search, a monthly index, detail pages and the publish / registration flows. All content is demo data and does not represent real event arrangements.'
+          : '本页面为「科学网—会议」频道（meeting.sciencenet.cn）的信息架构与交互功能复刻演示，用于展示会议聚合、分类检索、月历索引、详情页与发布/报名流程。页面数据为演示数据，不代表真实会议安排。'}
+      </p>
+      <div class="partners">
+        <span>Nature</span><span>${en?'BGI Genomics':'BGI 华大基因'}</span><span>${en?'Cold Spring Harbor Asia':'冷泉港·亚洲'}</span>
+        <span>${en?'Chinese Association of Automation':'中国自动化学会'}</span><span>${en?'Chinese Chemical Society':'中国化学会'}</span><span>${en?'Beijing Computing Center':'北京市计算中心'}</span>
+      </div>
+    </div>
+    <div>
+      <h4>${en?'Conference services':'会议服务'}</h4>
+      ${svc}
+    </div>
+    <div>
+      <h4>${en?'Quick links':'快速入口'}</h4>
+      <a href="#/list">${en?'All conferences':'全部会议'}</a>
+      <a href="#/calendar">${en?'Calendar':'会议月历'}</a>
+      <a href="#/publish">${en?'Submit a conference':'我要发布会议'}</a>
+      <a href="#/my">${en?'My meetings':'我的会议'}</a>
+      <a href="#/news">${en?'Conference news':'会议报道'}</a>
+    </div>
+    <div class="copy">
+      <span>© 2007–2026 ${en?'ScienceNet · Meetings (clone demo)':'科学网 · 会议频道（复刻演示版本）'}</span>
+      <span>${en?'Demo data · for prototype review only':'演示数据 · 仅用于产品原型展示'}</span>
+      ${SYNCED_AT ? `<span>${en?'Auto-collected':'自动收录'} ${CRAWLED.length} ${en?'events · last sync':'场 · 最近同步'} ${esc(SYNCED_AT)}</span>` : ''}
+    </div>`;
+}
+
+const SOURCE_LABEL = { sciencenet:['科学网·会议','ScienceNet'], wikicfp:['WikiCFP','WikiCFP'], aideadlines:['AI Deadlines','AI Deadlines'] };
+function sourceLabel(s){
+  const p = SOURCE_LABEL[s];
+  return p ? pick(p) : s;
+}
+
+function pick(pair){ return state.lang === 'en' ? pair[1] : pair[0]; }
+
+function pager(total, page, per, hrefFn){
+  const pages = Math.max(1, Math.ceil(total/per));
+  page = Math.min(Math.max(1,page), pages);
+  let nums = '';
+  const startP = Math.min(Math.max(1, page-2), Math.max(1, pages-4));
+  for(let p=startP; p<=Math.min(pages, startP+4); p++){
+    nums += `<a class="${p===page?'cur':''}" href="${hrefFn(p)}">${p}</a>`;
+  }
+  const more5 = Math.min(pages, page+5);
+  const en = state.lang === 'en';
+  return `<div class="pager">
+    <span>${en ? total + ' results · page ' + page + ' of ' + pages : '共 ' + total + ' 条 · 第 ' + page + '/' + pages + ' 页'}</span><span class="sp"></span>
+    <a class="${page<=1?'disabled':''}" href="${hrefFn(Math.max(1,page-1))}">${en?'Prev':'上一页'}</a>
+    ${nums}
+    <a class="${page>=pages?'disabled':''}" href="${hrefFn(Math.min(pages,page+1))}">${en?'Next':'下一页'}</a>
+    <a class="${page>=pages?'disabled':''}" href="${hrefFn(more5)}">${en?'+5 pages':'下5页'}</a>
+    <a class="${page>=pages?'disabled':''}" href="${hrefFn(pages)}">${en?'Last':'最后一页'}</a>
+  </div>`;
+}
+
+function svcCard(){
+  const items = [
+    [['会议宣传服务','Conference promotion'],'宣'], [['现场报道服务','On-site reporting'],'现'],
+    [['网络直播服务','Live streaming'],'播'], [['产品推广服务','Product promotion'],'推'],
+    [['在线调研服务','Online surveys'],'调'], [['论文润色支持','Paper editing'],'编']
+  ];
+  return `<section class="card"><div class="card-h"><h2>${L('会议服务','Conference services')}</h2></div>
+    <div class="svc">${items.map((x,i)=>`<a href="#/service/${i+1}"><span class="ico">${x[1]}</span>${esc(pick(x[0]))}</a>`).join('')}</div></section>`;
+}
+
+function catCard(){
+  const all = allConfs();
+  return `<section class="card"><div class="card-h"><h2>${L('学科分类','Fields')}</h2><a class="more" href="#/list">${L('全部 ›','All ›')}</a></div>
+    <div class="cats">${CATS.map(c=>{
+      const n = all.filter(x=>x.cid===c.id).length;
+      return `<a href="#/category/${c.id}"><span>${state.lang==='en'?c.en:c.name}</span><span class="n">${n}</span></a>`;
+    }).join('')}</div></section>`;
+}
+
+function calCard(){
+  const years = Array.from(new Set(allConfs().map(c=>c.start.slice(0,4)))).sort();
+  if(years.indexOf(String(state.calYear)) === -1 && years.length) state.calYear = +years[0];
+  const y = state.calYear;
+  const all = allConfs().filter(c=>c.start.startsWith(String(y)));
+  const en = state.lang === 'en';
+  const months = Array.from({length:12},(_,i)=>{
+    const key = y + '-' + pad2(i+1);
+    const n = all.filter(c=>c.start.slice(0,7)===key).length;
+    return `<a class="${n?'has':''}" href="#/month/${key}"><b>${en?MON[i]:i+1+'月'}</b><i>${en?(n?n+' conf.':'—'):(n?n+' 场':'—')}</i></a>`;
+  }).join('');
+  return `<section class="card"><div class="card-h"><h2>${L('会议月历','Calendar')}</h2><a class="more" href="#/calendar">${L('全年 ›','Full year ›')}</a></div>
+    <div class="cal">
+      <div class="cal-years">
+        ${years.map(yy=>`<a class="${+yy===y?'on':''}" href="javascript:void(0)" onclick="pickCalYear(${yy})">${yy}${en?'':''}</a>`).join('')}
+      </div>
+      <div class="months">${months}</div>
+      <div class="hint" style="margin-top:8px;text-align:right">${en ? all.length + ' conferences in ' + y : y + ' 年共 ' + all.length + ' 场会议'}</div>
+    </div></section>`;
+}
+function pickCalYear(y){ state.calYear = y; render(); }
+
+function recentCard(){
+  const en = state.lang === 'en';
+  const ups = allConfs().filter(c=>c.end >= TODAY).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,6);
+  return `<section class="card"><div class="card-h"><h2>${L('近期会议','Upcoming')}</h2><a class="more" href="#/list">${L('更多 ›','More ›')}</a></div>
+    <div class="recent">${ups.map(c=>`<a href="#/detail/${c.id}">
+      <span class="d"><b>${+c.start.slice(8)}</b><i>${en?MON[+c.start.slice(5,7)-1]:(+c.start.slice(5,7))+'月'}</i></span>
+      <span class="t">${esc(confTitle(c).length>30?confTitle(c).slice(0,30)+'…':confTitle(c))}<em>${esc(pname(c.city)||pname(c.loc))} · ${c.start.slice(0,7)}</em></span>
+    </a>`).join('') || '<div class="empty">'+L('暂无','Nothing yet')+'</div>'}</div></section>`;
+}
+
+function publishCard(){
+  return `<section class="card"><div class="publish-cta">
+    <a class="btn accent" href="#/publish">${L('＋ 我要发布会议','＋ Submit a conference')}</a>
+    <p class="hint" style="margin:10px 0 0;text-align:center">${L('发布后进入待审核队列，可在「我的会议」中管理','Submissions enter a review queue and can be managed in My meetings')}</p>
+  </div></section>`;
+}
+function shiftCal(d){ state.calYear += d; render(); }
+
+/* ============ 5. 首页 ============ */
+const NEWS = [
+  {id:1, date:'2026-11-27', cid:24072,
+   title:['2026人工智能之旅大会在莫斯科开幕','AI Journey 2026 opens in Moscow'],
+   paras:[
+     ['2026人工智能之旅大会于11月26日至27日在莫斯科举行，来自高校、研究机构与产业界的代表围绕大模型、具身智能与产业落地展开研讨。','AI Journey 2026 was held in Moscow on 26–27 November, with representatives from universities, research institutes and industry discussing large models, embodied intelligence and industrial deployment.'],
+     ['大会设置主论坛与多场专题分会，覆盖生成式模型、智能体系统、智能制造等方向，并组织了青年学者圆桌与产业对接环节。','The programme featured a main forum and several thematic sessions covering generative models, agent systems and intelligent manufacturing, alongside a young-scholar roundtable and industry matchmaking.']]},
+  {id:2, date:'2026-11-18', cid:null,
+   title:['第八届衰老与肿瘤国际学术会议在海口举行','8th International Conference on Aging and Cancer held in Haikou'],
+   paras:[
+     ['第八届衰老与肿瘤国际学术会议近日在海口举行，会议聚焦衰老机制、肿瘤微环境与精准干预策略。','The 8th International Conference on Aging and Cancer recently took place in Haikou, focusing on aging mechanisms, the tumour microenvironment and precision intervention.'],
+     ['与会专家就细胞衰老、免疫监视与临床转化路径进行了交流，并发布了多项多中心研究进展。','Experts exchanged views on cellular senescence, immune surveillance and clinical translation, and reported progress from several multicentre studies.']]},
+  {id:3, date:'2026-11-21', cid:23974,
+   title:['2026义乌人工智能出海发展大会：从义乌出发 与世界握手','Yiwu AI Globalization Conference 2026: from Yiwu to the world'],
+   paras:[
+     ['大会围绕人工智能产品出海、跨境电商智能化与全球供应链协同展开，吸引了数百家企业参与。','The conference centred on taking AI products global, intelligent cross-border commerce and supply-chain coordination, attracting hundreds of companies.'],
+     ['现场设置了产品展示与对接洽谈区，多家企业发布了面向海外市场的智能硬件与SaaS方案。','An exhibition and matchmaking area showcased smart hardware and SaaS solutions for overseas markets.']]},
+  {id:4, date:'2026-11-15', cid:23924,
+   title:['第三届AI FOR ENGINEERING大会在杭州召开','3rd AI for Engineering Conference held in Hangzhou'],
+   paras:[
+     ['大会以人工智能与工程科学交叉为主题，覆盖工业仿真、材料设计、能源系统优化等方向。','The conference explored the intersection of AI and engineering science, covering industrial simulation, materials design and energy-system optimisation.'],
+     ['会议期间发布了多个开源数据集与基准测试，推动AI方法在真实工程场景中的复用。','Several open datasets and benchmarks were released to encourage reuse of AI methods in real engineering settings.']]},
+  {id:5, date:'2026-12-20', cid:23973,
+   title:['ISCID 2026：计算智能与设计交叉研究的最新进展','ISCID 2026: recent advances where computational intelligence meets design'],
+   paras:[
+     ['第十九届计算智能与设计国际会议在杭州举行，会议围绕智能设计、生成式方法与工业软件展开。','The 19th International Symposium on Computational Intelligence and Design took place in Hangzhou, focusing on intelligent design, generative methods and industrial software.'],
+     ['与会学者分享了设计知识表示、多目标优化与人类反馈强化学习在设计流程中的应用。','Scholars shared work on design knowledge representation, multi-objective optimisation and reinforcement learning from human feedback in design workflows.']]}
+];
+
+function viewHome(){
+  const en = state.lang === 'en';
+  const all = allConfs();
+  const upcoming = all.filter(c=>c.end >= TODAY);
+  const pool = upcoming.length ? upcoming : all;
+  const hotList = pool.filter(c=>c.hot).sort((a,b)=>b.views-a.views).slice(0,5);
+  const slides = hotList.map((c,i)=>`
+    <div class="slide ${i===0?'on':''}" style="background:${c.grad}">
+      <div class="kicker">${L('会议推荐 · FEATURED','FEATURED CONFERENCE')}</div>
+      <div class="abbr">${esc(c.abbr)}</div>
+      <h3>${esc(confTitle(c))}</h3>
+      <div class="meta"><span>${drange(c)}</span><span>${esc(pname(c.city) || pname(c.loc))}</span><span>${tagHtml(c) || L('学术会议','Academic conference')}</span></div>
+      <a class="btn ghost" href="#/detail/${c.id}">${L('查看会议详情 ›','View details ›')}</a>
+    </div>`).join('');
+  const slidesWrap = slides || `<div class="slide on" style="background:${GRADS[0]}"><div class="kicker">${L('会议推荐','Featured')}</div><div class="abbr">MEETING</div><h3>${L('暂无推荐会议','No featured conference yet')}</h3></div>`;
+  const dots = hotList.map((c,i)=>`<i class="${i===0?'on':''}" onclick="goSlide(${i})"></i>`).join('');
+
+  const featured = pool.filter(c=>c.hot).slice(0,3);
+  const strip = featured.map(c=>`
+    <a class="mini" href="#/detail/${c.id}">
+      <div class="cap" style="background:${c.grad}"><b>${esc(c.abbr)}</b></div>
+      <div class="body">
+        <span class="t">${esc(confTitle(c))}</span>
+        <div class="m"><span>${c.start.slice(5)} · ${esc(pname(c.city)||pname(c.loc))}</span><span>${c.idx.indexOf('EI')>-1?'EI':''}${c.idx.indexOf('Scopus')>-1?'/Scopus':''}</span></div>
+      </div>
+    </a>`).join('');
+
+  let rows = (pool).slice();
+  if(state.homeSort === 'new') rows.sort((a,b)=>b.posted.localeCompare(a.posted) || b.id-a.id);
+  else rows.sort((a,b)=>a.start.localeCompare(b.start));
+  rows = rows.slice(0,12);
+  const tbl = rows.map(c=>`<tr>
+      <td class="name"><a href="#/detail/${c.id}">${esc(confTitle(c))}</a><div style="margin-top:4px">${tagHtml(c)}${isFav(c.id)?`<span class="tag new">${L('已收藏','Saved')}</span>`:''}</div></td>
+      <td class="nowrap c-cat" style="color:#5b6c7e">${catName(c.cid)}</td>
+      <td class="datecell">${c.start}</td>
+      <td class="loccell">${esc(pname(c.loc))}${c.city&&c.city!==c.loc?' · '+esc(pname(c.city)):''}</td>
+      <td class="nowrap c-status">${statusTag(c)}</td>
+    </tr>`).join('');
+
+  app.innerHTML = `
+  <div class="home-grid">
+    <div class="stack">
+      <section class="hero">
+        <div class="slides" id="slides">${slidesWrap}</div>
+        <button class="navbtn prev" onclick="moveSlide(-1)">‹</button>
+        <button class="navbtn next" onclick="moveSlide(1)">›</button>
+        <div class="dots" id="dots">${dots}</div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>${L('精品会议','Featured conferences')}</h2><a class="more" href="#/list?hot=1">${L('更多 ›','More ›')}</a></div>
+        <div class="strip">${strip || '<div class="empty" style="flex:1">'+L('暂无精品会议','No featured conferences yet')+'</div>'}</div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>${L('近期会议','Upcoming conferences')}</h2><a class="more" href="#/list">${L('查看全部 ›','View all ›')}</a></div>
+        <div class="filters">
+          <a class="btn sm ${state.homeSort==='time'?'':'ghost'}" href="javascript:void(0)" onclick="setHomeSort('time')">${L('按时间排列','By date')}</a>
+          <a class="btn sm ${state.homeSort==='new'?'':'ghost'}" href="javascript:void(0)" onclick="setHomeSort('new')">${L('最新发布','Latest')}</a>
+          <span class="grow"></span>
+          <span class="hint">${en ? upcoming.length + ' upcoming and ongoing conferences' : '共 ' + upcoming.length + ' 场即将召开 / 进行中的会议'}</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>${L('会议名称','Conference')}</th><th>${L('学科','Field')}</th><th>${L('会议时间','Date')}</th><th>${L('会议地点','Location')}</th><th>${L('状态','Status')}</th></tr></thead>
+            <tbody>${tbl || `<tr><td colspan="5" class="empty">${L('暂无会议','No conferences')}</td></tr>`}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>${L('会议报道','Conference news')}</h2><a class="more" href="#/news">${L('更多 ›','More ›')}</a></div>
+        <div class="card-b">
+          <div class="list-plain">
+            ${NEWS.slice(0,4).map(n=>`<a href="#/article/${n.id}">${esc(pick(n.title))}<em>${n.date} · ${L('科学网','ScienceNet')}</em></a>`).join('')}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      ${svcCard()}
+      ${catCard()}
+      ${calCard()}
+      ${publishCard()}
+      ${recentCard()}
+    </aside>
+  </div>`;
+  startCarousel();
+}
+function setHomeSort(s){ state.homeSort = s; viewHome(); }
+
+/* 轮播控制 */
+let carTimer = null, carIdx = 0;
+function startCarousel(){
+  const slides = document.querySelectorAll('#slides .slide');
+  const dots = document.querySelectorAll('#dots i');
+  if(slides.length < 2) return;
+  carIdx = 0;
+  clearInterval(carTimer);
+  carTimer = setInterval(()=>moveSlide(1), 5200);
+  slides.forEach((s,i)=>s.classList.toggle('on', i===0));
+  dots.forEach((d,i)=>d.classList.toggle('on', i===0));
+}
+function moveSlide(d){
+  const slides = document.querySelectorAll('#slides .slide');
+  const dots = document.querySelectorAll('#dots i');
+  if(!slides.length) return;
+  carIdx = (carIdx + d + slides.length) % slides.length;
+  slides.forEach((s,i)=>s.classList.toggle('on', i===carIdx));
+  dots.forEach((x,i)=>x.classList.toggle('on', i===carIdx));
+}
+function goSlide(i){
+  const slides = document.querySelectorAll('#slides .slide');
+  const dots = document.querySelectorAll('#dots i');
+  carIdx = i;
+  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
+  dots.forEach((x,k)=>x.classList.toggle('on', k===i));
+}
+
+/* ============ 6. 列表 / 分类 / 搜索 ============ */
+function highlight(q, text){
+  const t = esc(text);
+  if(!q) return t;
+  const k = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  try { return t.replace(new RegExp(k, 'gi'), m=>'<mark>'+m+'</mark>'); }
+  catch(e){ return t; }
+}
+function allLocs(){
+  const m = {};
+  allConfs().forEach(c=>m[c.loc] = (m[c.loc]||0)+1);
+  return Object.keys(m).sort((a,b)=>m[b]-m[a]);
+}
+function queryList(o){
+  let arr = allConfs();
+  if(o.cid) arr = arr.filter(c=>c.cid === +o.cid);
+  if(o.hot) arr = arr.filter(c=>c.hot);
+  if(o.q){
+    const k = o.q.toLowerCase();
+    arr = arr.filter(c=>(c.title+' '+c.en+' '+c.org+' '+c.loc+' '+c.city+' '+(PLACES[c.loc]||'')+' '+(PLACES[c.city]||'')+' '+(ORGS[c.org]||'')).toLowerCase().indexOf(k) > -1);
+  }
+  if(o.loc) arr = arr.filter(c=>c.loc === o.loc);
+  if(o.year) arr = arr.filter(c=>c.start.startsWith(o.year));
+  if(o.open) arr = arr.filter(c=>c.deadline >= TODAY);
+  if(o.sort === 'new') arr = arr.slice().sort((a,b)=>b.posted.localeCompare(a.posted) || b.id-a.id);
+  else if(o.sort === 'name') arr = arr.slice().sort((a,b)=>a.title.localeCompare(b.title,'zh-Hans-CN'));
+  else arr = arr.slice().sort((a,b)=>a.start.localeCompare(b.start) || a.id-b.id);
+  return arr;
+}
+function buildQuery(o, extra){
+  const q = new URLSearchParams();
+  ['q','loc','year','sort','hot','open','page'].forEach(k=>{ if(o[k]) q.set(k, o[k]); });
+  if(extra) Object.keys(extra).forEach(k=>{ if(extra[k]) q.set(k, extra[k]); else q.delete(k); });
+  const s = q.toString();
+  return s ? '?'+s : '';
+}
+function viewList(o, cidMode){
+  const en = state.lang === 'en';
+  const page = Math.max(1, +(o.page||1));
+  const per = 10;
+  const arr = queryList(o);
+  const total = arr.length;
+  const slice = arr.slice((page-1)*per, page*per);
+  const title = cidMode ? (catName(+o.cid) + L(' 会议',' conferences')) : (o.hot ? L('精品会议','Featured conferences') : L('会议列表','Conference list'));
+  const base = cidMode ? '#/category/'+o.cid : '#/list';
+  const hrefFn = p => base + buildQuery(o, {page:String(p)});
+
+  const rows = slice.map(c=>`<tr>
+      <td class="name"><a href="#/detail/${c.id}">${esc(confTitle(c))}</a><div style="margin-top:4px;color:#93a1af;font-size:12px">${esc(state.lang==='en'?c.title:c.en||'')}</div><div style="margin-top:4px">${tagHtml(c)}</div></td>
+      <td class="nowrap c-cat" style="color:#5b6c7e">${catName(c.cid)}</td>
+      <td class="datecell">${c.start}</td>
+      <td class="loccell">${esc(pname(c.loc))}</td>
+      <td class="nowrap c-status">${statusTag(c)}</td>
+    </tr>`).join('');
+
+  const sub = en
+    ? `<b>${total}</b> conferences${o.q?` matching “${esc(o.q)}”`:''}`
+    : `目前共有 <b>${total}</b> 项${o.q?` · 关键词「${esc(o.q)}」`:''}`;
+
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${cidMode?`<a href="#/list">${L('会议列表','Conferences')}</a><span>›</span>${catName(+o.cid)}`:title}</div>
+    <div class="phead">
+      <div>
+        <h1>${esc(title)}</h1>
+        <div class="sub">${sub}</div>
+      </div>
+      <a class="btn accent" href="#/publish">${L('＋ 我要发布会议','＋ Submit a conference')}</a>
+    </div>
+    <div class="card">
+      <div class="filters">
+        <label>${L('关键词','Keyword')}</label>
+        <input id="fq" value="${esc(o.q||'')}" placeholder="${L('会议名称 / 主办单位','Title / organizer')}" style="width:190px" />
+        <label>${L('地区','Region')}</label>
+        <select id="floc"><option value="">${L('全部地区','All regions')}</option>${allLocs().map(l=>`<option value="${esc(l)}" ${o.loc===l?'selected':''}>${esc(pname(l))}</option>`).join('')}</select>
+        <label>${L('年份','Year')}</label>
+        <select id="fyear"><option value="">${L('全部年份','All years')}</option>${['2026','2027'].map(y=>`<option ${o.year===y?'selected':''}>${y}</option>`).join('')}</select>
+        <label>${L('排序','Sort')}</label>
+        <select id="fsort">
+          <option value="">${L('按时间升序','Date (ascending)')}</option>
+          <option value="new" ${o.sort==='new'?'selected':''}>${L('最新发布','Latest')}</option>
+          <option value="name" ${o.sort==='name'?'selected':''}>${L('按名称','By name')}</option>
+        </select>
+        <label class="checks" style="margin-left:2px"><input type="checkbox" id="fopen" ${o.open?'checked':''}/> ${L('仅看征稿中','Call open only')}</label>
+        <button class="btn sm" onclick="applyFilter('${cidMode?o.cid:''}',${o.hot?1:0})">${L('筛选','Apply')}</button>
+        <a class="btn sm ghost" href="${base}">${L('重置','Reset')}</a>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>${L('会议名称','Conference')}</th><th>${L('学科','Field')}</th><th>${L('会议时间','Date')}</th><th>${L('会议地点','Location')}</th><th>${L('状态','Status')}</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="5" class="empty"><b>${L('没有找到匹配的会议','No matching conferences')}</b>${L('试试更换关键词或清空筛选条件','Try another keyword or clear the filters')}</td></tr>`}</tbody>
+        </table>
+      </div>
+      ${total ? pager(total, page, per, hrefFn) : ''}
+    </div>`;
+  const inp = $id('fq');
+  if(inp) inp.addEventListener('keydown', e=>{ if(e.key==='Enter') applyFilter(cidMode?o.cid:'', o.hot?1:0); });
+}
+function applyFilter(cid, hot){
+  const o = {};
+  o.q = ($id('fq')||{}).value || '';
+  o.loc = ($id('floc')||{}).value || '';
+  o.year = ($id('fyear')||{}).value || '';
+  o.sort = ($id('fsort')||{}).value || '';
+  o.open = ($id('fopen') && $id('fopen').checked) ? '1' : '';
+  if(hot) o.hot = '1';
+  const base = cid ? '#/category/'+cid : '#/list';
+  location.hash = base + buildQuery(o, {page:''});
+}
+function viewSearch(q){
+  const en = state.lang === 'en';
+  const arr = queryList({q:q});
+  const rows = arr.map(c=>`<tr>
+      <td class="name"><a href="#/detail/${c.id}">${highlight(q, confTitle(c))}</a><div style="margin-top:4px;color:#93a1af;font-size:12px">${esc(state.lang==='en'?c.title:(c.en||''))}</div><div style="margin-top:4px">${tagHtml(c)}</div></td>
+      <td class="nowrap c-cat" style="color:#5b6c7e">${catName(c.cid)}</td>
+      <td class="datecell">${c.start}</td>
+      <td class="loccell">${esc(pname(c.loc))}</td>
+    </tr>`).join('');
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('搜索结果','Search results')}</div>
+    <div class="phead"><div>
+      <h1>${L('搜索：','Search: ')}${esc(q)}</h1>
+      <div class="sub">${en ? `<b>${arr.length}</b> related conferences` : `共找到 <b>${arr.length}</b> 个相关会议`}</div>
+    </div><a class="btn accent" href="#/publish">${L('＋ 我要发布会议','＋ Submit a conference')}</a></div>
+    <div class="card"><div class="tbl-wrap">
+      <table><thead><tr><th>${L('会议名称','Conference')}</th><th>${L('学科','Field')}</th><th>${L('会议时间','Date')}</th><th>${L('会议地点','Location')}</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="4" class="empty"><b>${L('没有找到相关会议','No related conferences')}</b>${L('换个关键词试试，例如「人工智能」「遥感」「材料」','Try another keyword, e.g. AI, remote sensing or materials')}</td></tr>`}</tbody></table>
+    </div></div>`;
+}
+
+/* ============ 7. 月历页 ============ */
+function yearsOf(){
+  const s = {};
+  allConfs().forEach(c=>s[c.start.slice(0,4)] = 1);
+  return Object.keys(s).sort();
+}
+function viewCalendar(){
+  const en = state.lang === 'en';
+  const years = yearsOf();
+  const y = years.indexOf(String(state.calYear)) > -1 ? state.calYear : +(years[0]||2026);
+  const all = allConfs();
+  const total = all.filter(c=>c.start.startsWith(String(y))).length;
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('会议月历','Calendar')}</div>
+    <div class="phead"><div>
+      <h1>${en ? y + ' conference calendar' : y + ' 年会议月历'}</h1>
+      <div class="sub">${en ? total + ' conferences this year · click a month to see all' : '全年共 <b>' + total + '</b> 场会议 · 点击月份查看当月全部会议'}</div>
+    </div>
+      <div style="display:flex;gap:8px">${years.map(yy=>`<a class="btn sm ${+yy===y?'':'ghost'}" href="javascript:void(0)" onclick="state.calYear=${yy};render()">${yy}${en?'':' 年'}</a>`).join('')}</div>
+    </div>
+    <div class="card"><div class="mgrid">
+      ${Array.from({length:12},(_,i)=>{
+        const key = y+'-'+pad2(i+1);
+        const n = all.filter(c=>c.start.slice(0,7)===key).length;
+        const sub = all.filter(c=>c.start.slice(0,7)===key).slice(0,2).map(c=>esc(c.abbr)).join(', ');
+        return `<a class="${n?'has':''}" href="#/month/${key}">
+          <div class="mm">${en?MON[i]:i+1+' 月'}</div>
+          <div class="cc">${en ? n + (n===1?' conference':' conferences') : n + ' 场会议'}</div>
+          <div class="hint" style="margin-top:6px;height:20px;overflow:hidden">${sub}</div>
+        </a>`;
+      }).join('')}
+    </div></div>`;
+}
+function viewMonth(ym){
+  const en = state.lang === 'en';
+  const arr = queryList({}).filter(c=>c.start.slice(0,7) === ym);
+  const [y,m] = ym.split('-');
+  const rows = arr.map(c=>`<tr>
+      <td class="datecell" style="width:120px">${c.start.slice(5)}</td>
+      <td class="name"><a href="#/detail/${c.id}">${esc(confTitle(c))}</a><div style="margin-top:4px">${tagHtml(c)}</div></td>
+      <td class="loccell">${esc(pname(c.loc))}</td>
+      <td class="nowrap c-cat" style="color:#5b6c7e">${catName(c.cid)}</td>
+    </tr>`).join('');
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span><a href="#/calendar">${L('会议月历','Calendar')}</a><span>›</span>${en ? MON[+m-1] + ' ' + y : y + '年' + (+m) + '月'}</div>
+    <div class="phead"><div>
+      <h1>${en ? MON[+m-1] + ' ' + y : y + ' 年 ' + (+m) + ' 月会议'}</h1>
+      <div class="sub">${en ? arr.length + ' conferences this month' : '本月共有 <b>' + arr.length + '</b> 场会议'}</div>
+    </div><a class="btn accent" href="#/publish">${L('＋ 我要发布会议','＋ Submit a conference')}</a></div>
+    <div class="card"><div class="tbl-wrap">
+      <table><thead><tr><th>${L('日期','Date')}</th><th>${L('会议名称','Conference')}</th><th>${L('会议地点','Location')}</th><th>${L('学科','Field')}</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="4" class="empty"><b>${L('本月暂无会议','No conferences this month')}</b>${L('可以查看相邻月份','Check the adjacent months')}</td></tr>`}</tbody></table>
+    </div></div>`;
+}
+
+/* ============ 8. 详情页 ============ */
+const TOPICS = {
+  2:[
+    [['基础与分子生物学','Basic & molecular biology'], [
+      ['基因组学与后基因组学','Genomics & post-genomics'],['蛋白质结构与功能','Protein structure & function'],
+      ['细胞信号转导','Cell signalling'],['表观遗传调控','Epigenetic regulation'],
+      ['合成生物学','Synthetic biology'],['蛋白质组与代谢组','Proteomics & metabolomics'],
+      ['干细胞与发育生物学','Stem cells & developmental biology'],['生物信息学与计算生物学','Bioinformatics & computational biology']]],
+    [['生态与环境','Ecology & environment'], [
+      ['生态系统服务','Ecosystem services'],['生物多样性保护','Biodiversity conservation'],
+      ['全球变化生态学','Global change ecology'],['微生物生态','Microbial ecology'],
+      ['恢复生态与生态修复','Restoration ecology'],['农业生态与可持续耕作','Agroecology & sustainable farming'],
+      ['入侵生物学','Invasion biology'],['碳汇与碳中和','Carbon sinks & carbon neutrality']]],
+    [['生物技术与应用','Biotechnology & applications'], [
+      ['基因编辑与育种','Gene editing & breeding'],['生物制药与抗体工程','Biopharmaceuticals & antibody engineering'],
+      ['发酵与生物制造','Fermentation & biomanufacturing'],['生物传感与检测','Biosensors & detection'],
+      ['组织工程与再生医学','Tissue engineering & regenerative medicine'],['生物资源与天然产物','Bioresources & natural products'],
+      ['生物安全与伦理','Biosafety & ethics'],['智慧农林技术','Smart agriculture & forestry']]]
+  ],
+  3:[
+    [['地质与资源','Geology & resources'], [
+      ['岩石学与矿床学','Petrology & ore deposits'],['构造地质与地球动力学','Tectonics & geodynamics'],
+      ['沉积学与古环境','Sedimentology & palaeoenvironments'],['油气与非常规能源','Oil, gas & unconventional energy'],
+      ['水文地质与地下水','Hydrogeology & groundwater'],['矿产勘查与评价','Mineral exploration & evaluation'],
+      ['地球化学','Geochemistry'],['地质灾害与防治','Geological hazards & mitigation']]],
+    [['大气与海洋','Atmosphere & ocean'], [
+      ['气候系统与气候变化','Climate system & climate change'],['数值天气预报','Numerical weather prediction'],
+      ['大气化学与气溶胶','Atmospheric chemistry & aerosols'],['海洋环流与海气相互作用','Ocean circulation & air-sea interaction'],
+      ['海洋生态与渔业资源','Marine ecology & fisheries'],['极地与冰冻圈','Polar & cryosphere science'],
+      ['城市气候与环境','Urban climate & environment'],['碳循环与温室气体','Carbon cycle & greenhouse gases']]],
+    [['遥感与地理信息','Remote sensing & geoinformatics'], [
+      ['定量遥感与反演','Quantitative remote sensing & retrieval'],['卫星与航空摄影测量','Satellite & aerial photogrammetry'],
+      ['GNSS与大地测量','GNSS & geodesy'],['GIS空间分析与建模','GIS spatial analysis & modelling'],
+      ['激光雷达与三维重建','LiDAR & 3D reconstruction'],['遥感大数据与人工智能','Remote sensing big data & AI'],
+      ['国土空间规划','Territorial spatial planning'],['数字孪生与智慧城市','Digital twins & smart cities']]]
+  ],
+  4:[
+    [['无机与材料化学','Inorganic & materials chemistry'], [
+      ['功能配合物','Functional coordination compounds'],['纳米材料化学','Nanomaterials chemistry'],
+      ['能源材料与电池化学','Energy materials & battery chemistry'],['催化材料','Catalytic materials'],
+      ['无机合成方法学','Inorganic synthetic methodology'],['固体化学与晶体结构','Solid-state chemistry & crystal structures'],
+      ['稀土化学','Rare earth chemistry'],['表面与界面化学','Surface & interface chemistry']]],
+    [['有机与药物化学','Organic & medicinal chemistry'], [
+      ['有机合成方法学','Organic synthetic methodology'],['不对称催化','Asymmetric catalysis'],
+      ['药物设计与化学生物学','Drug design & chemical biology'],['天然产物全合成','Total synthesis of natural products'],
+      ['高分子合成','Polymer synthesis'],['超分子化学','Supramolecular chemistry'],
+      ['绿色化学与流动化学','Green & flow chemistry'],['化学生物学探针','Chemical biology probes']]],
+    [['物理化学与工程','Physical chemistry & engineering'], [
+      ['电化学与界面','Electrochemistry & interfaces'],['光化学与光催化','Photochemistry & photocatalysis'],
+      ['化学动力学与反应工程','Kinetics & reaction engineering'],['计算化学与机器学习','Computational chemistry & machine learning'],
+      ['过程强化与分离工程','Process intensification & separation'],['化工安全与风险评估','Chemical safety & risk assessment'],
+      ['生物化工','Biochemical engineering'],['碳中和与CCUS','Carbon neutrality & CCUS']]]
+  ],
+  5:[
+    [['计算机科学与技术','Computer science & technology'], [
+      ['大数据与数据挖掘','Big data & data mining'],['机器学习与深度学习','Machine learning & deep learning'],
+      ['计算机视觉','Computer vision'],['自然语言处理','Natural language processing'],
+      ['分布式系统与云计算','Distributed systems & cloud computing'],['网络与信息安全','Network & information security'],
+      ['边缘计算与物联网','Edge computing & IoT'],['软件工程与系统架构','Software engineering & architecture'],
+      ['人机交互','Human-computer interaction'],['图像与信号处理','Image & signal processing']]],
+    [['人工智能','Artificial intelligence'], [
+      ['模式识别','Pattern recognition'],['智能控制与机器人','Intelligent control & robotics'],
+      ['知识图谱与推理','Knowledge graphs & reasoning'],['多模态学习','Multimodal learning'],
+      ['生成式模型与扩散模型','Generative & diffusion models'],['强化学习','Reinforcement learning'],
+      ['可解释人工智能','Explainable AI'],['智能系统与行业应用','Intelligent systems & industry applications']]],
+    [['通信与电子','Communications & electronics'], [
+      ['无线通信与5G/6G','Wireless communications & 5G/6G'],['信号检测与估计','Signal detection & estimation'],
+      ['雷达与遥感信息处理','Radar & remote sensing signal processing'],['集成电路与芯片设计','Integrated circuits & chip design'],
+      ['光通信与光网络','Optical communications & networks'],['天线与微波技术','Antennas & microwave technology'],
+      ['嵌入式系统','Embedded systems'],['车联网与智能交通','Connected vehicles & intelligent transport']]]
+  ],
+  6:[
+    [['数学与统计','Mathematics & statistics'], [
+      ['概率论与随机过程','Probability & stochastic processes'],['数值分析与科学计算','Numerical analysis & scientific computing'],
+      ['优化理论与算法','Optimisation theory & algorithms'],['统计推断与贝叶斯方法','Statistical inference & Bayesian methods'],
+      ['高维数据与机器学习理论','High-dimensional data & learning theory'],['微分方程与动力系统','Differential equations & dynamical systems'],
+      ['图论与组合数学','Graph theory & combinatorics'],['金融数学与风险度量','Financial mathematics & risk measurement']]],
+    [['物理与光学','Physics & optics'], [
+      ['凝聚态物理','Condensed matter physics'],['量子信息与量子计算','Quantum information & computing'],
+      ['光学与光子学','Optics & photonics'],['低维材料物理','Low-dimensional materials physics'],
+      ['等离子体物理','Plasma physics'],['粒子物理与宇宙学','Particle physics & cosmology'],
+      ['原子分子物理','Atomic & molecular physics'],['计算物理','Computational physics']]],
+    [['力学与交叉','Mechanics & interdisciplinary'], [
+      ['固体力学与断裂','Solid mechanics & fracture'],['流体力学与湍流','Fluid mechanics & turbulence'],
+      ['计算力学与仿真','Computational mechanics & simulation'],['实验力学','Experimental mechanics'],
+      ['生物力学','Biomechanics'],['多物理场耦合','Multiphysics coupling'],
+      ['声学与振动','Acoustics & vibration'],['力学与材料交叉','Mechanics-materials interface']]]
+  ],
+  7:[
+    [['临床医学','Clinical medicine'], [
+      ['肿瘤学与精准治疗','Oncology & precision therapy'],['心血管疾病','Cardiovascular disease'],
+      ['神经科学与神经疾病','Neuroscience & neurological disorders'],['内分泌与代谢','Endocrinology & metabolism'],
+      ['感染与免疫','Infection & immunity'],['呼吸系统疾病','Respiratory diseases'],
+      ['消化系统疾病','Digestive diseases'],['临床流行病学','Clinical epidemiology']]],
+    [['生物医学工程','Biomedical engineering'], [
+      ['医学影像与人工智能','Medical imaging & AI'],['生物材料与植入器械','Biomaterials & implants'],
+      ['可穿戴与远程监护','Wearables & telemonitoring'],['手术机器人与导航','Surgical robotics & navigation'],
+      ['组织工程与再生医学','Tissue engineering & regenerative medicine'],['生物力学与康复工程','Biomechanics & rehabilitation engineering'],
+      ['体外诊断技术','In vitro diagnostics'],['医学信号处理','Medical signal processing']]],
+    [['公共卫生与护理','Public health & nursing'], [
+      ['流行病学与疾病防控','Epidemiology & disease control'],['健康管理与慢病防治','Health management & chronic disease'],
+      ['环境与职业健康','Environmental & occupational health'],['全球健康治理','Global health governance'],
+      ['护理实践与循证护理','Nursing practice & evidence-based nursing'],['医学教育与人才培养','Medical education & talent development'],
+      ['卫生经济与政策','Health economics & policy'],['老年健康与安宁疗护','Geriatric health & palliative care']]]
+  ],
+  8:[
+    [['材料科学与工程','Materials science & engineering'], [
+      ['功能材料与器件','Functional materials & devices'],['先进金属材料','Advanced metallic materials'],
+      ['高分子与复合材料','Polymers & composites'],['能源与储能材料','Energy & storage materials'],
+      ['半导体与微电子材料','Semiconductors & microelectronics materials'],['材料表征与计算','Materials characterisation & computation'],
+      ['表面工程与涂层','Surface engineering & coatings'],['增材制造材料','Additive manufacturing materials']]],
+    [['机械与制造','Mechanical & manufacturing'], [
+      ['智能制造与数字孪生','Intelligent manufacturing & digital twins'],['机器人与自动化','Robotics & automation'],
+      ['精密加工与装备','Precision machining & equipment'],['可靠性与故障诊断','Reliability & fault diagnosis'],
+      ['工业互联网与预测维护','Industrial IoT & predictive maintenance'],['绿色制造与再制造','Green manufacturing & remanufacturing'],
+      ['传感与检测技术','Sensing & measurement'],['人机协同制造','Human-machine collaborative manufacturing']]],
+    [['能源与土木','Energy & civil engineering'], [
+      ['新能源与可再生能源','New & renewable energy'],['电力系统与智能电网','Power systems & smart grids'],
+      ['储能与氢能','Energy storage & hydrogen'],['热力系统与动力工程','Thermal systems & power engineering'],
+      ['土木工程与智能建造','Civil engineering & intelligent construction'],['结构与防灾减灾','Structures & disaster mitigation'],
+      ['建筑材料与低碳建造','Building materials & low-carbon construction'],['水环境与市政工程','Water environment & municipal engineering']]]
+  ],
+  9:[
+    [['经济与金融','Economics & finance'], [
+      ['数字经济与平台经济','Digital & platform economy'],['金融科技与区块链','FinTech & blockchain'],
+      ['公司金融与资本市场','Corporate finance & capital markets'],['国际贸易与跨境电商','International trade & cross-border e-commerce'],
+      ['产业经济与区域发展','Industrial economics & regional development'],['绿色金融与ESG','Green finance & ESG'],
+      ['计量经济与政策评估','Econometrics & policy evaluation'],['风险管理与保险','Risk management & insurance']]],
+    [['管理与创新','Management & innovation'], [
+      ['组织行为与人力资源','Organisational behaviour & HR'],['战略管理与商业模式','Strategic management & business models'],
+      ['运营与供应链管理','Operations & supply chain management'],['创新创业与科技成果转化','Entrepreneurship & technology transfer'],
+      ['市场营销与消费者行为','Marketing & consumer behaviour'],['项目管理与工程管理','Project & engineering management'],
+      ['知识管理与数字化转型','Knowledge management & digital transformation'],['公共管理与政策','Public administration & policy']]],
+    [['人文社科与教育','Humanities, social sciences & education'], [
+      ['社会学与社会治理','Sociology & social governance'],['教育学与教育技术','Education & educational technology'],
+      ['语言学与跨文化传播','Linguistics & cross-cultural communication'],['历史与文化遗产','History & cultural heritage'],
+      ['哲学与伦理学','Philosophy & ethics'],['法学与知识产权','Law & intellectual property'],
+      ['新闻传播与媒介研究','Journalism & media studies'],['艺术设计与数字创意','Art design & digital creativity']]]
+  ]
+};
+
+function buildDetail(c){
+  const en = state.lang === 'en';
+  const topics = TOPICS[c.cid] || TOPICS[5];
+  const isUser = !!c.userMade;
+  const venue = `${pname(c.city) || pname(c.loc)}${pname(c.city) && c.city !== c.loc ? ', ' + pname(c.loc) : ''}`;
+  const intro1 = en
+    ? `${c.en || c.title} will take place on ${drange(c)} in ${venue}. Organised by ${oname(c.org)}, the conference brings together researchers, engineers and graduate students in ${catName(c.cid)} and related fields to exchange frontier results and industrial practice.`
+    : `${c.title}将于 ${drange(c)} 在${pname(c.loc)}${c.city&&c.city!==c.loc?'·'+pname(c.city):''}举行。大会由${oname(c.org)}主办，面向${catName(c.cid)}及相关交叉领域的研究人员、工程技术人员与研究生，围绕学科前沿与产业应用展开交流。`;
+  const intro2 = en
+    ? 'The programme includes keynote speeches, invited talks, parallel sessions and poster presentations. Experts from academia and industry will share recent advances and discuss open problems, technical roadmaps and pathways to commercialisation.'
+    : '大会设置主题报告、特邀报告、分会场报告与海报展示等环节，邀请国内外专家学者分享最新研究进展，并就关键科学问题、技术路线与成果转化开展圆桌讨论。会议诚邀相关领域学者投稿与参会。';
+
+  const idxTxt = c.idx.length ? c.idx.join(' / ') : L('会议论文集','Conference proceedings');
+  let pub = en
+    ? 'All submissions undergo double-blind review by 2–3 programme committee members. Accepted papers will be published in the conference proceedings'
+    : '所有投稿均经过 2–3 位程序委员会委员的双盲评审。录用论文将收录于会议论文集';
+  if(c.idx.indexOf('IEEE') > -1) pub += en ? ', published by IEEE and submitted to IEEE Xplore, EI Compendex and Scopus' : '，由 IEEE 出版并提交 IEEE Xplore、EI Compendex 与 Scopus 检索';
+  else if(c.idx.indexOf('SPIE') > -1) pub += en ? ', published by SPIE and submitted to EI Compendex and Scopus' : '，由 SPIE 出版并提交 EI Compendex 与 Scopus 检索';
+  else if(c.idx.indexOf('ACM') > -1) pub += en ? ', published by ACM and submitted to EI Compendex and Scopus' : '，由 ACM 出版并提交 EI Compendex 与 Scopus 检索';
+  else if(c.idx.indexOf('Springer') > -1) pub += en ? ', published by Springer (LNCS/LNCE) and submitted to EI Compendex and Scopus' : '，由 Springer 出版（LNCS/LNCE 系列）并提交 EI Compendex 与 Scopus 检索';
+  else pub += en ? ', then submitted to EI Compendex, Scopus and related databases' : '，会后提交 EI Compendex、Scopus 等数据库检索';
+  pub += en ? '. Selected papers will be recommended to cooperating journals.' : '。优秀论文将推荐至合作期刊发表。';
+
+  const org = oname(c.org) || L('主办单位信息待补充（自动收录）','Organiser to be confirmed (auto-collected)');
+  return `
+    <h2>${L('会议信息','Conference information')}</h2>
+    <table class="kv">
+      <tr><th>${L('大会网址','Website')}</th><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a>` : (c.site ? esc(c.site) : L('详见会议通知 / 官网（演示数据）','See the conference website (demo data)'))}</td></tr>
+      ${c.source ? `<tr><th>${L('信息来源','Source')}</th><td>${esc(sourceLabel(c.source))}${c.added ? ` · ${L('收录于 ','added ')}${esc(c.added)}` : ''} · ${L('每日自动同步','synced daily')}</td></tr>` : ''}
+      <tr><th>${L('时间地点','Date & venue')}</th><td>${drange(c)}，${esc(venue)}</td></tr>
+      <tr><th>${L('主办单位','Organiser')}</th><td>${esc(org)}</td></tr>
+      <tr><th>${L('学科领域','Field')}</th><td>${catName(c.cid)}</td></tr>
+      <tr><th>${L('收录情况','Indexing')}</th><td>${esc(idxTxt)}</td></tr>
+      <tr><th>${L('会议形式','Format')}</th><td>${L('线下为主，部分分会场支持线上参会','Primarily on-site, with selected sessions available online')}</td></tr>
+      <tr><th>${L('会议语言','Language')}</th><td>${L('中文 / 英文（投稿须为英文全文）','Chinese / English (full papers in English)')}</td></tr>
+      <tr><th>${L('最终截稿','Submission deadline')}</th><td>${c.deadline || '—'}</td></tr>
+    </table>
+
+    <h2>${L('大会简介','About the conference')}</h2>
+    <p>${esc(intro1)}</p>
+    <p>${esc(c.intro || intro2)}</p>
+
+    <h2>${L('组织单位','Organisation')}</h2>
+    <p><strong>${L('主办单位：','Organiser: ')}</strong>${esc(org)}</p>
+    <p><strong>${L('承办单位：','Hosted by: ')}</strong>${en ? `the academic committee and organising committee of ${esc(org)}` : esc(org) + '学术委员会、会议组委会'}</p>
+    <p><strong>${L('支持单位：','Supported by: ')}</strong>${L('相关学会、高校重点实验室及合作出版机构','related societies, university key laboratories and publishing partners')}</p>
+
+    <h2>${L('征稿主题','Topics of interest')}</h2>
+    <div class="topics">
+      ${topics.map(g=>`<div class="col"><h4>${esc(pick(g[0]))}</h4><ul>${g[1].map(t=>`<li>${esc(pick(t))}</li>`).join('')}</ul></div>`).join('')}
+    </div>
+    <p class="hint" style="margin-top:6px">${L('注：包括但不限于以上主题，与会议相关的交叉研究方向亦欢迎投稿。','Note: topics include but are not limited to the above; interdisciplinary work related to the conference is also welcome.')}</p>
+
+    <h2>${L('论文出版','Publication')}</h2>
+    <p>${esc(pub)}</p>
+    <div class="quote">${en
+      ? `Key dates: submission deadline ${c.deadline || '—'} · acceptance ${addDays(c.deadline||c.start,18)} · registration ${addDays(c.start,-10)} · conference ${c.start} – ${c.end}`
+      : `重要日期：投稿截止 ${c.deadline || '—'} · 录用通知 ${addDays(c.deadline||c.start,18)} · 注册截止 ${addDays(c.start,-10)} · 会议日期 ${c.start} ~ ${c.end}`}</div>
+
+    <h2>${L('投稿要求','Submission guidelines')}</h2>
+    <ol>
+      ${(en ? [
+        'Papers must be full texts in English, unpublished and not under review elsewhere;',
+        'Format according to the official template; typically 4–8 pages including figures and references;',
+        'Run a similarity and integrity check before submission; a similarity rate below 20% is recommended;',
+        'Every submission is reviewed by 2–3 experts; accepted papers require registration and a final version;',
+        'At least one author of each accepted paper must register and present orally or as a poster.'
+      ] : [
+        '论文须为英文全文，未在国内外公开发表，且不得一稿多投；',
+        '按会议官网模板排版，篇幅一般 4–8 页（含图表与参考文献）；',
+        '投稿前请进行查重与学术诚信自检，重复率建议低于 20%；',
+        '所有投稿经 2–3 位专家评审，录用后须完成注册并提交终稿；',
+        '论文一经录用，至少一位作者须注册参会并作报告或海报展示。'
+      ]).map(x=>`<li>${x}</li>`).join('')}
+    </ol>
+
+    <h2>${L('参会方式','Participation')}</h2>
+    <ol>
+      ${(en ? [
+        '<strong>Author:</strong> one free registration is included per accepted paper;',
+        '<strong>Oral presentation:</strong> 15-minute parallel-session talk, abstract required;',
+        '<strong>Poster:</strong> A1 colour print, displayed according to the on-site schedule;',
+        '<strong>Listener:</strong> registration without submission, including materials and a certificate.'
+      ] : [
+        '<strong>作者参会：</strong>一篇录用论文包含一位作者免费参会名额；',
+        '<strong>口头报告：</strong>申请 15 分钟分会场报告，需提交报告摘要；',
+        '<strong>海报展示：</strong>A1 尺寸彩色打印，按现场安排张贴；',
+        '<strong>听众参会：</strong>不投稿亦可注册参会，获取会议资料与参会证书。'
+      ]).map(x=>`<li>${x}</li>`).join('')}
+    </ol>
+
+    <h2>${L('联系方式','Contact')}</h2>
+    <p><strong>${L('会务秘书处：','Secretariat: ')}</strong>${esc(c.contactName || L('会议秘书处','Conference secretariat'))}　<strong>${L('邮箱：','Email: ')}</strong>${esc(c.contactEmail || ('secretariat@' + (c.abbr||'conf').toLowerCase().replace(/[^a-z0-9]/g,'') + '.org'))}</p>
+    <p><strong>${L('联系电话：','Tel: ')}</strong>010-8888 0000${L('（工作日 9:00–18:00）',' (Mon–Fri, 9:00–18:00)')}　<strong>${L('会议地点：','Venue: ')}</strong>${esc(venue)}</p>
+  `;
+}
+function viewDetail(id){
+  const en = state.lang === 'en';
+  const c = findConf(id);
+  if(!c){
+    app.innerHTML = `<div class="empty"><b>${L('会议不存在','Conference not found')}</b>${L('该会议可能已被删除，','It may have been removed. ')}<a href="#/list">${L('返回会议列表','Back to the list')}</a></div>`;
+    return;
+  }
+  const fav = isFav(c.id);
+  const related = allConfs().filter(x=>x.cid===c.cid && String(x.id)!==String(c.id))
+    .sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5);
+  const myReg = regs().find(r=>String(r.confId)===String(c.id));
+  const venue = `${pname(c.city) || pname(c.loc)}${pname(c.city) && c.city !== c.loc ? ', ' + pname(c.loc) : ''}`;
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span><a href="#/category/${c.cid}">${catName(c.cid)}</a><span>›</span>${L('会议详情','Conference')}</div>
+    <div class="dbanner" style="background:${c.grad}">
+      <div class="k">${c.hot?L('会议推荐 · FEATURED','FEATURED CONFERENCE'):L('学术会议 · CONFERENCE','ACADEMIC CONFERENCE')}　|　${esc(c.abbr)}</div>
+      <h1>${esc(confTitle(c))}</h1>
+      <div class="en">${esc(confSub(c))}</div>
+      <div class="row">
+        <span>🕘 ${drange(c)}</span>
+        <span>📍 ${esc(venue)}</span>
+        <span>🏛 ${esc(oname(c.org))}</span>
+      </div>
+      <div class="row" style="margin-top:10px">${tagHtml(c)}${statusTag(c)}</div>
+    </div>
+    <div class="detail-grid">
+      <article class="card article">
+        <div class="hint" style="display:flex;gap:16px;border-bottom:1px dashed #e6ecf2;padding-bottom:10px;margin-bottom:16px">
+          <span>${L('发布时间：','Posted: ')}${c.posted} ${String(9 + (c.id % 8)).padStart(2,'0')}:${String((c.id*7)%60).padStart(2,'0')}</span>
+          <span>${L('浏览：','Views: ')}${c.views.toLocaleString()}</span>
+          <span>${L('会议编号：','Ref. ')}${c.id}</span>
+        </div>
+        ${buildDetail(c)}
+        <table class="kv" style="margin-top:18px">
+          <tr><th>${L('会议时间','Dates')}</th><td>${c.start} ${L('至','to')} ${c.end}</td></tr>
+          <tr><th>${L('会议地点','Venue')}</th><td>${esc(venue)}</td></tr>
+        </table>
+      </article>
+      <aside class="side">
+        <section class="card aside-card">
+          <h3>${L('关键信息','Key facts')}</h3>
+          <div class="facts">
+            <div><span>${L('会议时间','Dates')}</span><b>${drange(c)}</b></div>
+            <div><span>${L('会议地点','Venue')}</span><b>${esc(venue)}</b></div>
+            <div><span>${L('截稿日期','Deadline')}</span><b>${c.deadline || '—'}</b></div>
+            <div><span>${L('主办单位','Organiser')}</span><b>${esc(oname(c.org))}</b></div>
+            <div><span>${L('收录','Indexing')}</span><b>${c.idx.join(' / ') || L('论文集','Proceedings')}</b></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a class="btn" href="javascript:void(0)" onclick="toggleFav('${c.id}')" style="flex:1">${fav?L('★ 已收藏','★ Saved'):L('☆ 收藏','☆ Save')}</a>
+            <a class="btn ghost" href="javascript:void(0)" onclick="shareConf()" style="flex:1">${L('分享','Share')}</a>
+          </div>
+        </section>
+
+        <section class="card aside-card">
+          <h3>${L('报名参会','Register')}</h3>
+          ${myReg ? `<div class="ok-box">${L('你已报名（'+regTypeLabel(myReg.type)+'），报名编号 '+myReg.no+'。会务组将在 3 个工作日内邮件确认。','You are registered ('+regTypeLabel(myReg.type)+'), reference '+myReg.no+'. We will confirm by email within 3 business days.')}</div>`
+          : `<form onsubmit="return submitReg(event,'${c.id}')">
+              <div class="form-row"><label>${L('姓名 *','Name *')}</label><input id="rgName" placeholder="${L('请输入姓名','Your name')}" /></div>
+              <div class="form-row"><label>${L('单位','Affiliation')}</label><input id="rgOrg" placeholder="${L('学校 / 机构 / 企业','University / institute / company')}" /></div>
+              <div class="form-row"><label>${L('邮箱 *','Email *')}</label><input id="rgMail" type="email" placeholder="name@example.com" /></div>
+              <div class="form-row"><label>${L('手机','Phone')}</label><input id="rgPhone" placeholder="${L('选填','Optional')}" /></div>
+              <div class="form-row"><label>${L('参会类型','Attendance type')}</label>
+                <select id="rgType">${regTypes().map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('')}</select>
+              </div>
+              <button class="btn" type="submit" style="width:100%">${L('提交报名','Submit registration')}</button>
+              <p class="hint" style="margin:8px 0 0">${L('演示环境：报名信息仅保存在本机浏览器。','Demo: registration data is stored in this browser only.')}</p>
+            </form>`}
+        </section>
+
+        <section class="card aside-card">
+          <h3>${L('相关会议','Related conferences')}</h3>
+          <div class="list-plain">
+            ${related.map(x=>`<a href="#/detail/${x.id}">${esc(confTitle(x))}<em>${x.start} · ${esc(pname(x.city))}</em></a>`).join('') || `<span class="hint">${L('暂无','None')}</span>`}
+          </div>
+        </section>
+      </aside>
+    </div>`;
+}
+const REG_TYPE_LABELS = {
+  listener:['听众参会','Attending'], author:['作者参会','Author'], oral:['口头报告','Oral presentation'], poster:['海报展示','Poster']
+};
+function regTypes(){
+  return Object.keys(REG_TYPE_LABELS).map(k=>[k, pick(REG_TYPE_LABELS[k])]);
+}
+function regTypeLabel(type){
+  const m = REG_TYPE_LABELS[type];
+  if(m) return pick(m);
+  return type || '';
+}
+function toggleFav(id){
+  let f = favs().map(String);
+  if(f.indexOf(String(id)) > -1){ f = f.filter(x=>x!==String(id)); toast(L('已取消收藏','Removed from saved')); }
+  else { f.push(String(id)); toast(L('已加入收藏','Saved')); }
+  save(K_FAV, f);
+  viewDetail(id);
+}
+function shareConf(){
+  const url = location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>toast(L('会议链接已复制','Link copied')), ()=>toast(L('复制失败，请手动复制地址栏链接','Copy failed; copy the address bar link manually')));
+  } else { toast(L('请手动复制地址栏链接','Please copy the address bar link manually')); }
+}
+function submitReg(e, id){
+  e.preventDefault();
+  const name = ($id('rgName').value||'').trim();
+  const mail = ($id('rgMail').value||'').trim();
+  const org = ($id('rgOrg').value||'').trim();
+  const phone = ($id('rgPhone').value||'').trim();
+  const type = $id('rgType').value;
+  if(name.length < 2){ toast(L('请填写真实姓名','Please enter your name')); $id('rgName').focus(); return false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ toast(L('请输入有效的邮箱地址','Please enter a valid email address')); $id('rgMail').focus(); return false; }
+  const list = regs();
+  const no = 'REG' + String(Date.now()).slice(-8);
+  list.unshift({confId:id, name, mail, org, phone, type, no, at:TODAY});
+  save(K_REG, list);
+  toast(L('报名提交成功','Registration submitted'));
+  viewDetail(id);
+  return false;
+}
+
+/* ============ 9. 发布会议 ============ */
+function viewPublish(){
+  const en = state.lang === 'en';
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('我要发布会议','Submit a conference')}</div>
+    <div class="phead"><div>
+      <h1>${L('发布会议信息','Submit a conference')}</h1>
+      <div class="sub">${L('填写会议基本信息，提交后进入会议列表（演示环境即时生效，数据保存在本机）','Fill in the essentials; the conference appears in the listings immediately (demo: data is stored in this browser).')}</div>
+    </div></div>
+    <div class="card panel">
+      <form onsubmit="return submitPublish(event)">
+        <div class="form-grid">
+          <div class="form-row full"><label class="req">${L('会议中文名称','Conference title (Chinese)')}</label><input id="pTitle" placeholder="${L('例如：第五届人工智能与信号处理国际学术会议（AISP 2027）','e.g. 第五届人工智能与信号处理国际学术会议（AISP 2027）')}" /></div>
+          <div class="form-row full"><label>${L('会议英文名称','Conference title (English)')}</label><input id="pEn" placeholder="The 5th International Conference on ..." /></div>
+          <div class="form-row"><label class="req">${L('学科分类','Field')}</label>
+            <select id="pCid">${CATS.map(c=>`<option value="${c.id}">${state.lang==='en'?c.en:c.name}</option>`).join('')}</select></div>
+          <div class="form-row"><label class="req">${L('主办单位','Organiser')}</label><input id="pOrg" placeholder="${L('例如：××大学 / ××学会','e.g. XX University / XX Society')}" /></div>
+          <div class="form-row"><label class="req">${L('开始日期','Start date')}</label><input id="pStart" type="date" /></div>
+          <div class="form-row"><label class="req">${L('结束日期','End date')}</label><input id="pEnd" type="date" /></div>
+          <div class="form-row"><label class="req">${L('国家 / 地区','Country / region')}</label><input id="pLoc" placeholder="${L('例如：浙江','e.g. Zhejiang')}" /></div>
+          <div class="form-row"><label>${L('城市','City')}</label><input id="pCity" placeholder="${L('例如：杭州','e.g. Hangzhou')}" /></div>
+          <div class="form-row"><label>${L('投稿截止日期','Submission deadline')}</label><input id="pDeadline" type="date" /></div>
+          <div class="form-row"><label>${L('会议官网','Website')}</label><input id="pSite" placeholder="${L('https://（选填）','https:// (optional)')}" /></div>
+          <div class="form-row full"><label>${L('收录 / 出版','Indexing / publication')}</label>
+            <div class="checks">
+              <label><input type="checkbox" value="EI" class="pidx" checked /> EI</label>
+              <label><input type="checkbox" value="Scopus" class="pidx" checked /> Scopus</label>
+              <label><input type="checkbox" value="IEEE" class="pidx" /> IEEE</label>
+              <label><input type="checkbox" value="SPIE" class="pidx" /> SPIE</label>
+              <label><input type="checkbox" value="ACM" class="pidx" /> ACM</label>
+              <label><input type="checkbox" value="Springer" class="pidx" /> Springer</label>
+            </div>
+          </div>
+          <div class="form-row full"><label>${L('会议简介','Introduction')}</label><textarea id="pIntro" placeholder="${L('会议背景、议题范围、拟邀请嘉宾、参会规模等（选填）','Background, scope, invited speakers, expected scale (optional)')}"></textarea></div>
+          <div class="form-row"><label>${L('联系人','Contact person')}</label><input id="pContact" placeholder="${L('选填','Optional')}" /></div>
+          <div class="form-row"><label>${L('联系邮箱','Contact email')}</label><input id="pMail" type="email" placeholder="${L('选填','Optional')}" /></div>
+          <div class="form-row full">
+            <label class="checks" style="color:#41556a"><input type="checkbox" id="pAgree" /> ${L('我确认所填信息真实有效，并同意会议信息在本站公开展示','I confirm the information is accurate and agree to display it publicly on this site')}</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="btn accent" type="submit">${L('提交发布','Submit')}</button>
+          <a class="btn ghost" href="#/list">${L('取消','Cancel')}</a>
+        </div>
+      </form>
+    </div>`;
+  const today = TODAY;
+  $id('pStart').min = today;
+  $id('pEnd').min = today;
+}
+function submitPublish(e){
+  e.preventDefault();
+  const v = id => ($id(id) ? $id(id).value.trim() : '');
+  const title = v('pTitle'), en = v('pEn'), org = v('pOrg');
+  const start = v('pStart'), end = v('pEnd') || start, loc = v('pLoc'), city = v('pCity') || loc;
+  const deadline = v('pDeadline');
+  const idx = Array.from(document.querySelectorAll('.pidx:checked')).map(x=>x.value);
+  const agree = $id('pAgree').checked;
+  if(title.length < 6){ toast(L('请填写完整的会议名称（不少于 6 个字）','Please enter a full conference title (at least 6 characters)')); return false; }
+  if(!start){ toast(L('请选择会议开始日期','Please choose a start date')); return false; }
+  if(end < start){ toast(L('结束日期不能早于开始日期','The end date cannot precede the start date')); return false; }
+  if(!loc){ toast(L('请填写国家 / 地区','Please enter the country / region')); return false; }
+  if(!org){ toast(L('请填写主办单位','Please enter the organiser')); return false; }
+  if(!agree){ toast(L('请勾选信息真实性确认','Please confirm the information is accurate')); return false; }
+  const all = userConfs();
+  const c = {
+    id: 90000 + all.length + 1,
+    title, en, cid:+$id('pCid').value, start, end, loc, city,
+    idx, org, deadline: deadline || addDays(start,-20),
+    hot:false, views:1, abbr: abbrOf(title,en), grad: GRADS[(all.length+3)%GRADS.length],
+    posted: TODAY, ymStart: start.slice(0,7), userMade:true,
+    site: v('pSite'), intro: v('pIntro'),
+    contactName: v('pContact'), contactEmail: v('pMail')
+  };
+  all.unshift(c);
+  save(K_CONF, all);
+  toast(L('会议发布成功','Conference submitted'));
+  location.hash = '#/detail/' + c.id;
+  return false;
+}
+
+/* ============ 10. 我的会议 ============ */
+function viewMy(){
+  const en = state.lang === 'en';
+  const tab = state.myTab;
+  const mine = userConfs();
+  const reg = regs();
+  const fav = favs().map(id=>findConf(id)).filter(Boolean);
+  let body = '';
+  if(tab === 'publish'){
+    body = mine.length ? `<div class="tbl-wrap"><table>
+      <thead><tr><th>${L('会议名称','Conference')}</th><th>${L('会议时间','Date')}</th><th>${L('地点','Location')}</th><th>${L('状态','Status')}</th><th>${L('操作','Actions')}</th></tr></thead>
+      <tbody>${mine.map(c=>`<tr>
+        <td class="name"><a href="#/detail/${c.id}">${esc(confTitle(c))}</a></td>
+        <td class="datecell">${c.start}</td><td class="loccell">${esc(pname(c.loc))}</td>
+        <td><span class="tag new">${L('待审核','Pending review')}</span></td>
+        <td><a href="javascript:void(0)" onclick="delConf(${c.id})" style="color:#c0392b">${L('删除','Delete')}</a></td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="empty"><b>${L('还没有发布过会议','You have not submitted a conference yet')}</b><a href="#/publish">${L('去发布一个会议 ›','Submit one ›')}</a></div>`;
+  } else if(tab === 'reg'){
+    body = reg.length ? `<div class="tbl-wrap"><table>
+      <thead><tr><th>${L('会议','Conference')}</th><th>${L('参会人','Attendee')}</th><th>${L('类型','Type')}</th><th>${L('报名编号','Reference')}</th><th>${L('操作','Actions')}</th></tr></thead>
+      <tbody>${reg.map(r=>{
+        const c = findConf(r.confId);
+        return `<tr><td class="name">${c?`<a href="#/detail/${c.id}">${esc(confTitle(c))}</a>`:L('（会议已删除）','(conference removed)')}</td>
+          <td>${esc(r.name)}<div class="hint">${esc(r.mail)}</div></td><td>${esc(regTypeLabel(r.type))}</td>
+          <td class="nowrap">${esc(r.no)}</td>
+          <td><a href="javascript:void(0)" onclick="delReg('${esc(r.no)}')" style="color:#c0392b">${L('取消','Cancel')}</a></td></tr>`;
+      }).join('')}</tbody></table></div>`
+      : `<div class="empty"><b>${L('暂无报名记录','No registrations yet')}</b>${L('进入会议详情页即可在线报名','Open any conference to register online')}</div>`;
+  } else {
+    body = fav.length ? `<div class="tbl-wrap"><table>
+      <thead><tr><th>${L('会议名称','Conference')}</th><th>${L('会议时间','Date')}</th><th>${L('地点','Location')}</th><th>${L('操作','Actions')}</th></tr></thead>
+      <tbody>${fav.map(c=>`<tr><td class="name"><a href="#/detail/${c.id}">${esc(confTitle(c))}</a></td>
+        <td class="datecell">${c.start}</td><td class="loccell">${esc(pname(c.loc))}</td>
+        <td><a href="javascript:void(0)" onclick="toggleFav('${c.id}')" style="color:#c0392b">${L('取消收藏','Unsave')}</a></td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="empty"><b>${L('还没有收藏会议','No saved conferences yet')}</b>${L('在会议详情页点击「☆ 收藏」即可保存','Use “☆ Save” on any conference detail page')}</div>`;
+  }
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('我的会议','My meetings')}</div>
+    <div class="phead"><div><h1>${L('我的会议','My meetings')}</h1>
+      <div class="sub">${en
+        ? mine.length + ' submitted · ' + reg.length + ' registrations · ' + fav.length + ' saved'
+        : '发布记录 ' + mine.length + ' 条 · 报名 ' + reg.length + ' 条 · 收藏 ' + fav.length + ' 条'}</div></div>
+      <a class="btn accent" href="#/publish">${L('＋ 发布会议','＋ Submit')}</a></div>
+    <div class="card">
+      <div class="tabs">
+        <button class="${tab==='publish'?'on':''}" onclick="state.myTab='publish';viewMy()">${L('我发布的会议','Submitted')}</button>
+        <button class="${tab==='reg'?'on':''}" onclick="state.myTab='reg';viewMy()">${L('我的报名','Registrations')}</button>
+        <button class="${tab==='fav'?'on':''}" onclick="state.myTab='fav';viewMy()">${L('我的收藏','Saved')}</button>
+      </div>
+      ${body}
+    </div>`;
+}
+function delConf(id){
+  if(!confirm(L('确定删除该会议吗？删除后不可恢复。','Delete this conference? This cannot be undone.'))) return;
+  save(K_CONF, userConfs().filter(c=>String(c.id)!==String(id)));
+  toast(L('已删除','Deleted'));
+  viewMy();
+}
+function delReg(no){
+  save(K_REG, regs().filter(r=>r.no!==no));
+  toast(L('已取消报名','Registration cancelled'));
+  viewMy();
+}
+
+/* ============ 11. 报道 / 服务页 ============ */
+function viewNews(){
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('会议报道','Conference news')}</div>
+    <div class="phead"><div><h1>${L('会议报道','Conference news')}</h1>
+      <div class="sub">${L('会议现场、学术动态与产业观察','On-site reports, research updates and industry observations')}</div></div></div>
+    <div class="card"><div class="card-b">
+      <div class="list-plain">
+        ${NEWS.map(n=>`<a href="#/article/${n.id}" style="padding:12px 0">
+          <strong style="font-size:14.5px;color:#23394d">${esc(pick(n.title))}</strong>
+          <em>${n.date} · ${L('科学网','ScienceNet')} · ${n.cid?L('关联会议 #'+n.cid,'Conference #'+n.cid):L('综合报道','General')}</em>
+        </a>`).join('')}
+      </div>
+    </div></div>`;
+}
+function viewArticle(id){
+  const n = NEWS.find(x=>String(x.id)===String(id));
+  if(!n){ app.innerHTML = `<div class="empty"><b>${L('文章不存在','Article not found')}</b><a href="#/news">${L('返回列表','Back to the list')}</a></div>`; return; }
+  const c = n.cid ? findConf(n.cid) : null;
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span><a href="#/news">${L('会议报道','Conference news')}</a><span>›</span>${L('正文','Article')}</div>
+    <div class="card panel post">
+      <h1>${esc(pick(n.title))}</h1>
+      <div class="meta">${L('发布时间：','Published: ')}${n.date}　${L('来源：','Source: ')}${L('科学网','ScienceNet')}</div>
+      ${n.paras.map(p=>`<p>${esc(pick(p))}</p>`).join('')}
+      ${c?`<div class="quote">${L('相关会议：','Related conference: ')}<a href="#/detail/${c.id}">${esc(confTitle(c))}</a>　${drange(c)} · ${esc(pname(c.city))}</div>`:''}
+      <p style="margin-top:16px"><a href="#/news">← ${L('返回会议报道列表','Back to conference news')}</a></p>
+    </div>`;
+}
+const SERVICES = {
+  1:{t:['会议宣传服务','Conference promotion'],
+     d:['面向学术会议主办方，提供会议预告、专题展示、首页推荐位、邮件推送与新媒体分发的一体化宣传方案。','An integrated promotion package for academic conference organisers: previews, dedicated feature pages, homepage placements, email pushes and social distribution.'],
+     items:[['会议预告与专题页搭建','Conference preview and feature page setup'],['首页推荐位 / 精品会议位展示','Homepage and featured-conference placements'],['站内检索与分类置顶','Search and category top placement'],['新媒体矩阵分发与社群推送','Social media distribution and community pushes'],['会前、会中、会后三轮曝光','Three waves of exposure: before, during and after the event']]},
+  2:{t:['现场报道服务','On-site reporting'],
+     d:['由科学网编辑团队赴会采访，产出图文报道、专家访谈与会议综述，扩大学术影响力。','Our editorial team attends the event and produces photo reports, expert interviews and conference summaries to extend its academic reach.'],
+     items:[['开幕式与主旨报告图文报道','Photo coverage of the opening and keynotes'],['专家专访与圆桌实录','Expert interviews and roundtable transcripts'],['会议综述与成果提炼','Conference summaries and highlight extraction'],['多平台同步发布','Cross-platform publishing'],['报道合集与传播数据报告','Coverage collection and reach report']]},
+  3:{t:['网络直播服务','Live streaming'],
+     d:['提供多机位直播、线上分会场与回放剪辑，支持注册观众管理与互动提问。','Multi-camera live streaming, online parallel sessions and replay editing, with registered-audience management and interactive Q&A.'],
+     items:[['多机位导播与推流','Multi-camera directing and streaming'],['线上分会场与连线互动','Online sessions and remote interaction'],['注册观众与权限管理','Audience registration and access control'],['直播回放与片段剪辑','Replays and highlight clips'],['观看数据统计','Viewing analytics']]},
+  4:{t:['产品推广服务','Product promotion'],
+     d:['面向科研仪器、试剂耗材、出版与科研服务企业，提供会议场景内的产品曝光与线索收集。','For instrument, reagent, publishing and research-service companies: product exposure and lead capture within the conference setting.'],
+     items:[['展位与物料展示','Booth and collateral display'],['会议资料包植入','Insertion in the delegate pack'],['专题页产品卡片','Product cards on the feature page'],['现场演示与试用登记','Live demos and trial sign-ups'],['线索汇总与效果评估','Lead summary and performance review']]},
+  5:{t:['在线调研服务','Online surveys'],
+     d:['面向学会与高校的学术群体调研，支持问卷设计、样本投放与数据分析。','Surveys of academic communities for societies and universities, covering questionnaire design, sampling and analysis.'],
+     items:[['问卷设计与预调研','Questionnaire design and piloting'],['学术群体定向投放','Targeted distribution to academic audiences'],['样本质量控制','Sample quality control'],['数据清洗与交叉分析','Data cleaning and cross-tabulation'],['可视化报告输出','Visualised reporting']]},
+  6:{t:['论文润色支持','Paper editing'],
+     d:['提供英文润色、格式排版、查重与投稿建议，帮助作者提升稿件质量。','English editing, formatting, similarity checks and submission advice to help authors improve their manuscripts.'],
+     items:[['母语级英文润色','Native-level English editing'],['期刊 / 会议模板排版','Journal and conference template formatting'],['查重与参考文献核验','Similarity check and reference verification'],['图表规范化处理','Figure and table standardisation'],['投稿策略建议','Submission strategy advice']]}
+};
+function viewService(id){
+  const s = SERVICES[id] || SERVICES[1];
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">${L('首页','Home')}</a><span>›</span>${L('会议服务','Conference services')}<span>›</span>${esc(pick(s.t))}</div>
+    <div class="phead"><div><h1>${esc(pick(s.t))}</h1><div class="sub">${esc(pick(s.d))}</div></div></div>
+    <div class="card panel">
+      <h2 style="font-size:15px;color:var(--blue);margin-bottom:10px">${L('服务内容','What we provide')}</h2>
+      <ul class="n" style="padding-left:20px;color:#33465a">
+        ${s.items.map(i=>`<li>${esc(pick(i))}</li>`).join('')}
+      </ul>
+      <div class="quote" style="margin-top:16px">${L('如需合作，请通过会议发布页留下联系方式，或联系会议频道编辑部（演示）。','To discuss a partnership, leave your contact details on the submission page or contact the editorial desk (demo).')}</div>
+      <p style="margin-top:16px"><a class="btn" href="#/publish">${L('发布会议并申请服务','Submit a conference and apply')}</a> <a class="btn ghost" href="#/">${L('返回首页','Back to home')}</a></p>
+    </div>`;
+}
+
+/* ============ 12. 路由 ============ */
+const NAV = [
+  [['首页','Home'],'#/',''],
+  [['会议列表','Conferences'],'#/list','/list'],
+  [['会议月历','Calendar'],'#/calendar','/calendar'],
+  [['精品会议','Featured'],'#/list?hot=1','hot'],
+  [['会议报道','News'],'#/news','/news'],
+  [['我要发布会议','Submit'],'#/publish','/publish'],
+  [['我的会议','My meetings'],'#/my','/my']
+];
+function renderNav(active){
+  $id('navBar').innerHTML = NAV.map(n=>{
+    let on = false;
+    if(n[2] === '') on = active === '/';
+    else if(n[2] === 'hot') on = active === '/list' && location.hash.indexOf('hot=1') > -1;
+    else on = active.indexOf(n[2]) === 0;
+    return `<a class="${on?'on':''}" href="${n[1]}">${esc(pick(n[0]))}</a>`;
+  }).join('') + `<span class="spacer"></span><a class="cta" href="#/publish">${L('＋ 发布会议','＋ Submit')}</a>`;
+}
+function parseHash(){
+  const raw = (location.hash || '#/').replace(/^#/, '');
+  const [path, qs] = raw.split('?');
+  return { path: path || '/', q: new URLSearchParams(qs || '') };
+}
+function render(){
+  const {path, q} = parseHash();
+  clearInterval(carTimer);
+  window.scrollTo({top:0, behavior:'auto'});
+  applyChrome();
+  renderFooter();
+  const seg = path.split('/').filter(Boolean);
+  if(path === '/' || seg.length === 0){ renderNav('/'); viewHome(); return; }
+  switch(seg[0]){
+    case 'list': {
+      const o = {q:q.get('q')||'', loc:q.get('loc')||'', year:q.get('year')||'', sort:q.get('sort')||'', open:q.get('open')||'', hot:q.get('hot')||'', page:q.get('page')||'1'};
+      renderNav('/list'); viewList(o, false); break;
+    }
+    case 'category': {
+      const o = {cid:seg[1], q:q.get('q')||'', loc:q.get('loc')||'', year:q.get('year')||'', sort:q.get('sort')||'', open:q.get('open')||'', page:q.get('page')||'1'};
+      renderNav('/category'); viewList(o, true); break;
+    }
+    case 'month': renderNav('/calendar'); viewMonth(seg[1]||'2026-12'); break;
+    case 'calendar': renderNav('/calendar'); viewCalendar(); break;
+    case 'detail': renderNav('/detail'); viewDetail(seg[1]); break;
+    case 'publish': renderNav('/publish'); viewPublish(); break;
+    case 'my': renderNav('/my'); viewMy(); break;
+    case 'news': renderNav('/news'); viewNews(); break;
+    case 'article': renderNav('/news'); viewArticle(seg[1]); break;
+    case 'service': renderNav('/service'); viewService(seg[1]); break;
+    case 'search': renderNav('/search'); viewSearch(q.get('q')||''); break;
+    default: renderNav('/'); viewHome();
+  }
+}
+function goSearch(e){
+  if(e) e.preventDefault();
+  const kw = $id('searchInput').value.trim();
+  location.hash = '#/search?q=' + encodeURIComponent(kw);
+  return false;
+}
+
+/* ============ 13. 启动 ============ */
+(function init(){
+  state.lang = load(K_LANG, 'zh') === 'en' ? 'en' : 'zh';
+  document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+  $id('searchForm').addEventListener('submit', goSearch);
+  window.addEventListener('hashchange', render);
+  applyChrome();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+crawler/logs/
+node_modules/
+*.tmp
+*.zip

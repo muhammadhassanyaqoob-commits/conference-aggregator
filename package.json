@@ -1,0 +1,13 @@
+{
+  "name": "conference-aggregator",
+  "private": true,
+  "description": "Bilingual conference aggregator cloned from meeting.sciencenet.cn, with a daily crawler",
+  "scripts": {
+    "crawl": "node crawler/crawl.mjs",
+    "build": "node crawler/build.mjs",
+    "sync": "node crawler/crawl.mjs && node crawler/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

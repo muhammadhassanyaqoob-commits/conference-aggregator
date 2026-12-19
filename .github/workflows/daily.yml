@@ -1,0 +1,45 @@
+name: daily conference sync
+
+on:
+  schedule:
+    # 23:30 UTC = 07:30 Asia/Shanghai
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Crawl new conferences
+        working-directory: crawler
+        run: node crawl.mjs || echo "crawl failed — keeping existing store"
+
+      - name: Inject crawled data into index.html
+        working-directory: crawler
+        run: node build.mjs
+
+      - name: Commit and push if the page changed
+        run: |
+          if git diff --quiet -- index.html crawler/data/conferences.json; then
+            echo "no new conferences today"
+            exit 0
+          fi
+          git config user.name  "conference-sync-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html crawler/data/conferences.json
+          git commit -m "chore: daily conference sync $(date -u +%Y-%m-%d)"
+          git push

@@ -1,0 +1,9 @@
+{
+  "window": { "fromDays": -21, "toDays": 420 },
+  "limits": { "sciencenetDetail": 30, "wikicfpPages": 2, "requestDelayMs": 700 },
+  "sources": [
+    { "id": "sciencenet", "enabled": true, "name": "科学网会议频道", "lang": "zh" },
+    { "id": "wikicfp", "enabled": true, "name": "WikiCFP", "lang": "en" },
+    { "id": "ai-deadlines", "enabled": false, "name": "AI Deadlines", "lang": "en", "note": "adapter ready, but upstream paperswithcode/ai-deadlines data stops at 2025 — re-enable when a maintained YAML feed is chosen" }
+  ]
+}

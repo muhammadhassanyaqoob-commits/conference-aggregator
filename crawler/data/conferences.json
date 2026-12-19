@@ -1,0 +1,567 @@
+{
+ "updated": "2026-12-18T23:30:46.399Z",
+ "conferences": [
+  {
+   "id": 80001,
+   "title": "第八届国际女性健康、产科与儿科护理会议(WHOPC 2027)",
+   "en": "",
+   "cid": 7,
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "loc": "海南",
+   "city": "海口·三亚",
+   "org": "",
+   "deadline": "",
+   "idx": [
+    "EI"
+   ],
+   "url": "https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23981",
+   "source": "sciencenet",
+   "lang": "zh",
+   "sources": [
+    "sciencenet"
+   ],
+   "extId": "23981",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80002,
+   "title": "第八届公共卫生与预防医学国际研讨会 (PHPM 2027)",
+   "en": "",
+   "cid": 7,
+   "start": "2027-01-08",
+   "end": "2027-01-08",
+   "loc": "海南",
+   "city": "海口·三亚",
+   "org": "",
+   "deadline": "",
+   "idx": [
+    "EI"
+   ],
+   "url": "https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23982",
+   "source": "sciencenet",
+   "lang": "zh",
+   "sources": [
+    "sciencenet"
+   ],
+   "extId": "23982",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80003,
+   "title": "第六届新兴传染病与全球健康国际会议 (EIDGH 2027)",
+   "en": "",
+   "cid": 7,
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "loc": "海南",
+   "city": "海口·三亚",
+   "org": "",
+   "deadline": "",
+   "idx": [
+    "EI"
+   ],
+   "url": "https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23985",
+   "source": "sciencenet",
+   "lang": "zh",
+   "sources": [
+    "sciencenet"
+   ],
+   "extId": "23985",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80004,
+   "title": "2026年生物与医学工程国际研讨会(CBME 2026)",
+   "en": "",
+   "cid": 7,
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "loc": "海南",
+   "city": "海口·三亚",
+   "org": "",
+   "deadline": "",
+   "idx": [
+    "EI"
+   ],
+   "url": "https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23638",
+   "source": "sciencenet",
+   "lang": "zh",
+   "sources": [
+    "sciencenet"
+   ],
+   "extId": "23638",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80005,
+   "title": "第十二届植物学国际研讨会(CB 2026)",
+   "en": "",
+   "cid": 2,
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "loc": "海南",
+   "city": "海口·三亚",
+   "org": "",
+   "deadline": "",
+   "idx": [
+    "EI"
+   ],
+   "url": "https://meeting.sciencenet.cn/index.php?s=/Category/reading_display&rid=23639",
+   "source": "sciencenet",
+   "lang": "zh",
+   "sources": [
+    "sciencenet"
+   ],
+   "extId": "23639",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80006,
+   "title": "PSET--SCI 2027",
+   "en": "2027 6th International Conference on Power Systems and Electrical Technology (PSET 2027)--SCI",
+   "cid": 8,
+   "start": "2027-08-03",
+   "end": "2027-08-06",
+   "loc": "Japan",
+   "city": "Kyoto",
+   "org": "",
+   "deadline": "2028-04-10",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204994",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204995",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80007,
+   "title": "ICCS 2027",
+   "en": "2027 9th International Conference on Circuits and Systems (ICCS 2027)",
+   "cid": 5,
+   "start": "2027-07-30",
+   "end": "2027-08-02",
+   "loc": "China",
+   "city": "Qingdao",
+   "org": "",
+   "deadline": "2028-03-25",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204993",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204993",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80008,
+   "title": "ISCMI--EI 2027",
+   "en": "2027 14th International Conference on Soft Computing & Machine Intelligence (ISCMI 2027)",
+   "cid": 5,
+   "start": "2027-09-21",
+   "end": "2027-09-23",
+   "loc": "Fiji",
+   "city": "Nadi",
+   "org": "",
+   "deadline": "2028-04-25",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204991",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204992",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80009,
+   "title": "WSAI 2027",
+   "en": "2027 8th World Symposium on Artificial Intelligence (WSAI 2027)",
+   "cid": 5,
+   "start": "2027-07-16",
+   "end": "2027-07-18",
+   "loc": "China",
+   "city": "Haikou",
+   "org": "",
+   "deadline": "2028-02-20",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204989",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204990",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80010,
+   "title": "ACMLC--EI 2027",
+   "en": "2027 9th Asia Conference on Machine Learning and Computing (ACMLC 2027)",
+   "cid": 5,
+   "start": "2027-07-23",
+   "end": "2027-07-25",
+   "loc": "China",
+   "city": "Suzhou",
+   "org": "",
+   "deadline": "2028-01-25",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204987",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204988",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80011,
+   "title": "ICSED--EI 2027",
+   "en": "2027 9th International Conference on Software Engineering and Development (ICSED 2027)",
+   "cid": 8,
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "loc": "China",
+   "city": "Xiamen",
+   "org": "",
+   "deadline": "2028-05-30",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204985",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204986",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80012,
+   "title": "ICEMI--EI 2027",
+   "en": "2027 14th International Conference on Education and Management Innovation (ICEMI 2027)",
+   "cid": 9,
+   "start": "2027-08-04",
+   "end": "2027-08-06",
+   "loc": "Japan",
+   "city": "Tokyo",
+   "org": "",
+   "deadline": "2028-03-05",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204983",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204984",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80013,
+   "title": "ICIME--EI 2027",
+   "en": "2027 15th International Conference on Information Management and Engineering (ICIME 2027)",
+   "cid": 8,
+   "start": "2027-07-09",
+   "end": "2027-07-11",
+   "loc": "South Korea",
+   "city": "Seoul",
+   "org": "",
+   "deadline": "2028-01-15",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204981",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204982",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80014,
+   "title": "ICACR--EI 2027",
+   "en": "2027 11th International Conference on Automation, Control and Robotics (ICACR 2027)",
+   "cid": 8,
+   "start": "2027-11-19",
+   "end": "2027-11-21",
+   "loc": "China",
+   "city": "Xi'an",
+   "org": "",
+   "deadline": "2028-07-01",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204979",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204980",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80015,
+   "title": "ICEMCI 2027",
+   "en": "2027 9th International Conference on Economic Management and Cultural Industry",
+   "cid": 9,
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "loc": "China",
+   "city": "Changsha",
+   "org": "",
+   "deadline": "2027-01-26",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204975",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204975",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80016,
+   "title": "KES 2027",
+   "en": "31st International Conference on Knowledge-Based and Intelligent Information & Engineering Systems",
+   "cid": 8,
+   "start": "2027-09-06",
+   "end": "2027-09-08",
+   "loc": "Sweden",
+   "city": "Stockholm",
+   "org": "",
+   "deadline": "2027-03-29",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204973",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204973",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80017,
+   "title": "BDHI 2027",
+   "en": "7th International Conference on Big Data & Health Informatics",
+   "cid": 5,
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "loc": "Switzerland",
+   "city": "Zurich",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=192723",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "192723",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80018,
+   "title": "SCM 2026",
+   "en": "9th International Conference on Soft Computing, Control and Mathematics",
+   "cid": 6,
+   "start": "2026-12-30",
+   "end": "2026-12-31",
+   "loc": "Virtual Conference",
+   "city": "Virtual Conference",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191360",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "191360",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80019,
+   "title": "NGNCT 2026",
+   "en": "12th International Conference on Next Generation Networks and Communication Technologies",
+   "cid": 5,
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "loc": "UAE",
+   "city": "Dubai",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=201716",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "201716",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80020,
+   "title": "EDUAI 2026",
+   "en": "3rd International Conference on Education and Artificial Intelligence",
+   "cid": 9,
+   "start": "2026-12-30",
+   "end": "2026-12-31",
+   "loc": "Virtual Conference",
+   "city": "Virtual Conference",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191434",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "191434",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80021,
+   "title": "CCITT 2027",
+   "en": "6th International Conference on Computing and Information Technology Trends",
+   "cid": 5,
+   "start": "2027-03-30",
+   "end": "2027-03-31",
+   "loc": "Virtual Conference",
+   "city": "Virtual Conference",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=195488",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "195488",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80022,
+   "title": "IOTSEC 2026",
+   "en": "3rd International Conference on IoT & Information Security",
+   "cid": 5,
+   "start": "2026-12-30",
+   "end": "2026-12-31",
+   "loc": "Virtual Conference",
+   "city": "Virtual Conference",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191479",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "191479",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80023,
+   "title": "SECURE-AGRO 2027",
+   "en": "2nd International Workshop on Cybersecure, Reliable, and Equitable Smart Agriculture (SECURE-AGRO 2027)",
+   "cid": 2,
+   "start": "2027-05-24",
+   "end": "2027-05-27",
+   "loc": "Canada",
+   "city": "Toronto",
+   "org": "",
+   "deadline": "2027-03-15",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205000",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205000",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  }
+ ],
+ "nextId": 80024,
+ "stats": {
+  "addedToday": 1,
+  "updated": 29,
+  "skipped": 25,
+  "pruned": 0,
+  "total": 23,
+  "requests": 41,
+  "errors": []
+ }
+}
