@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:30:46.399Z",
+ "updated": "2026-12-19T16:50:08.658Z",
  "conferences": [
   {
    "id": 80001,
@@ -552,15 +552,63 @@
    "extId": "205000",
    "firstSeen": "2026-12-19",
    "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80024,
+   "title": "MLSys 2027",
+   "en": "Tenth Annual Conference on Machine Learning and Systems",
+   "cid": 5,
+   "start": "2027-06-21",
+   "end": "2027-06-25",
+   "loc": "USA",
+   "city": "Bellevue",
+   "org": "",
+   "deadline": "2026-10-30",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205001",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205001",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
+  },
+  {
+   "id": 80025,
+   "title": "NET 2027",
+   "en": "11th International Conference on Networks and Communications",
+   "cid": 5,
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "loc": "Switzerland",
+   "city": "Zurich",
+   "org": "",
+   "deadline": "2026-12-19",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=195089",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "195089",
+   "firstSeen": "2026-12-19",
+   "lastSeen": "2026-12-19"
   }
  ],
- "nextId": 80024,
+ "nextId": 80026,
  "stats": {
-  "addedToday": 1,
-  "updated": 29,
-  "skipped": 25,
+  "addedToday": 2,
+  "updated": 28,
+  "skipped": 24,
   "pruned": 0,
-  "total": 23,
+  "total": 25,
   "requests": 41,
   "errors": []
  }
