@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:40:20.853Z",
+ "updated": "2026-12-20T02:04:49.843Z",
  "conferences": [
   {
    "id": 80001,
@@ -1000,15 +1000,39 @@
    "extId": "283047",
    "firstSeen": "2026-12-20",
    "lastSeen": "2026-12-20"
+  },
+  {
+   "id": 80043,
+   "title": "BUCC 2027",
+   "en": "20th Workshop on Building and Using Comparable Corpora BUCC @ COLING 2027",
+   "cid": 5,
+   "start": "2027-05-13",
+   "end": "2027-05-13",
+   "loc": "China",
+   "city": "Macau",
+   "org": "",
+   "deadline": "2027-02-08",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205004",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205004",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20"
   }
  ],
- "nextId": 80043,
+ "nextId": 80044,
  "stats": {
-  "addedToday": 0,
-  "updated": 48,
+  "addedToday": 1,
+  "updated": 47,
   "skipped": 27,
   "pruned": 0,
-  "total": 42,
+  "total": 43,
   "requests": 47,
   "errors": []
  }
