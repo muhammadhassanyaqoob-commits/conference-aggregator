@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:00:53.955Z",
+ "updated": "2026-12-23T03:28:37.666Z",
  "conferences": [
   {
    "id": 80001,
@@ -431,7 +431,7 @@
    ],
    "extId": "191360",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80019,
@@ -575,7 +575,7 @@
    ],
    "extId": "205001",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80025,
@@ -599,7 +599,7 @@
    ],
    "extId": "195089",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80026,
@@ -623,7 +623,7 @@
    ],
    "extId": "191585",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80027,
@@ -647,7 +647,7 @@
    ],
    "extId": "201306",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80028,
@@ -671,7 +671,7 @@
    ],
    "extId": "204640",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80029,
@@ -695,7 +695,7 @@
    ],
    "extId": "201736",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80030,
@@ -719,7 +719,7 @@
    ],
    "extId": "204136",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80031,
@@ -743,7 +743,7 @@
    ],
    "extId": "204279",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80032,
@@ -767,7 +767,7 @@
    ],
    "extId": "202621",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80033,
@@ -791,7 +791,7 @@
    ],
    "extId": "201367",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80034,
@@ -815,7 +815,7 @@
    ],
    "extId": "191586",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80035,
@@ -839,7 +839,7 @@
    ],
    "extId": "200044",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80036,
@@ -863,7 +863,7 @@
    ],
    "extId": "192175",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80037,
@@ -887,7 +887,7 @@
    ],
    "extId": "192674",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80038,
@@ -911,7 +911,7 @@
    ],
    "extId": "202571",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80039,
@@ -933,7 +933,7 @@
    ],
    "extId": "279224",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80040,
@@ -955,7 +955,7 @@
    ],
    "extId": "280704",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80041,
@@ -977,7 +977,7 @@
    ],
    "extId": "279228",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80042,
@@ -999,7 +999,7 @@
    ],
    "extId": "283047",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80043,
@@ -1023,7 +1023,7 @@
    ],
    "extId": "205004",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80044,
@@ -1047,7 +1047,7 @@
    ],
    "extId": "205012",
    "firstSeen": "2026-12-21",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80045,
@@ -1071,7 +1071,7 @@
    ],
    "extId": "205011",
    "firstSeen": "2026-12-21",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80046,
@@ -1095,7 +1095,7 @@
    ],
    "extId": "205009",
    "firstSeen": "2026-12-21",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80047,
@@ -1119,7 +1119,7 @@
    ],
    "extId": "205008",
    "firstSeen": "2026-12-21",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80048,
@@ -1143,7 +1143,7 @@
    ],
    "extId": "205007",
    "firstSeen": "2026-12-21",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80049,
@@ -1167,7 +1167,7 @@
    ],
    "extId": "205006",
    "firstSeen": "2026-12-21",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80050,
@@ -1215,7 +1215,7 @@
    ],
    "extId": "205032",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80052,
@@ -1239,7 +1239,7 @@
    ],
    "extId": "205027",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80053,
@@ -1263,7 +1263,7 @@
    ],
    "extId": "205026",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80054,
@@ -1287,7 +1287,7 @@
    ],
    "extId": "205019",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80055,
@@ -1311,7 +1311,7 @@
    ],
    "extId": "201735",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80056,
@@ -1335,7 +1335,7 @@
    ],
    "extId": "201738",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80057,
@@ -1359,7 +1359,7 @@
    ],
    "extId": "199684",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80058,
@@ -1407,7 +1407,7 @@
    ],
    "extId": "191741",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80060,
@@ -1431,7 +1431,7 @@
    ],
    "extId": "191991",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80061,
@@ -1455,7 +1455,7 @@
    ],
    "extId": "192273",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
   },
   {
    "id": 80062,
@@ -1479,16 +1479,112 @@
    ],
    "extId": "201167",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-22"
+   "lastSeen": "2026-12-23"
+  },
+  {
+   "id": 80063,
+   "title": "DFC Americas 2027",
+   "en": "Digital Forensics Conference Americas 2027",
+   "cid": 5,
+   "start": "2027-07-20",
+   "end": "2027-07-23",
+   "loc": "Canada",
+   "city": "Vancouver",
+   "org": "",
+   "deadline": "2027-01-17",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205042",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205042",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  {
+   "id": 80064,
+   "title": "CTADS 2027",
+   "en": "2027 3rd International Seminar on Communication Technology and Data Security",
+   "cid": 5,
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "loc": "China",
+   "city": "Nanjing",
+   "org": "",
+   "deadline": "2027-01-12",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205041",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205041",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  {
+   "id": 80065,
+   "title": "26th ICE 2027",
+   "en": "26th International Conference on Economics",
+   "cid": 9,
+   "start": "2027-02-08",
+   "end": "2027-02-08",
+   "loc": "Canada",
+   "city": "Vaughan",
+   "org": "",
+   "deadline": "2027-01-08",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205037",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205037",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  {
+   "id": 80066,
+   "title": "DMDB 2027",
+   "en": "14th International Conference on Data Mining and Database",
+   "cid": 5,
+   "start": "2027-03-27",
+   "end": "2027-03-28",
+   "loc": "Australia",
+   "city": "Sydney",
+   "org": "",
+   "deadline": "2026-12-26",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=192038",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "192038",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
   }
  ],
- "nextId": 80063,
+ "nextId": 80067,
  "stats": {
-  "addedToday": 12,
-  "updated": 35,
-  "skipped": 7,
+  "addedToday": 4,
+  "updated": 40,
+  "skipped": 8,
   "pruned": 0,
-  "total": 62,
+  "total": 66,
   "requests": 8,
   "errors": []
  }
