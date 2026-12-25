@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:33:23.934Z",
+ "updated": "2026-12-25T03:16:28.244Z",
  "conferences": [
   {
    "id": 80001,
@@ -407,7 +407,7 @@
    ],
    "extId": "192723",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80018,
@@ -431,7 +431,7 @@
    ],
    "extId": "191360",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80019,
@@ -623,7 +623,7 @@
    ],
    "extId": "191585",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80027,
@@ -647,7 +647,7 @@
    ],
    "extId": "201306",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80028,
@@ -671,7 +671,7 @@
    ],
    "extId": "204640",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80029,
@@ -743,7 +743,7 @@
    ],
    "extId": "204279",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80032,
@@ -767,7 +767,7 @@
    ],
    "extId": "202621",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80033,
@@ -791,7 +791,7 @@
    ],
    "extId": "201367",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80034,
@@ -815,7 +815,7 @@
    ],
    "extId": "191586",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80035,
@@ -839,7 +839,7 @@
    ],
    "extId": "200044",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80036,
@@ -863,7 +863,7 @@
    ],
    "extId": "192175",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80037,
@@ -887,7 +887,7 @@
    ],
    "extId": "192674",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80038,
@@ -911,7 +911,7 @@
    ],
    "extId": "202571",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80039,
@@ -933,7 +933,7 @@
    ],
    "extId": "279224",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80040,
@@ -955,7 +955,7 @@
    ],
    "extId": "280704",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80041,
@@ -977,7 +977,7 @@
    ],
    "extId": "279228",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80042,
@@ -999,7 +999,7 @@
    ],
    "extId": "283047",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80043,
@@ -1359,7 +1359,7 @@
    ],
    "extId": "199684",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80058,
@@ -1479,7 +1479,7 @@
    ],
    "extId": "201167",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80063,
@@ -1503,7 +1503,7 @@
    ],
    "extId": "205042",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80064,
@@ -1527,7 +1527,7 @@
    ],
    "extId": "205041",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80065,
@@ -1551,7 +1551,7 @@
    ],
    "extId": "205037",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80066,
@@ -1599,7 +1599,7 @@
    ],
    "extId": "205070",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80068,
@@ -1623,7 +1623,7 @@
    ],
    "extId": "205068",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80069,
@@ -1647,7 +1647,7 @@
    ],
    "extId": "205057",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80070,
@@ -1671,7 +1671,7 @@
    ],
    "extId": "205056",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80071,
@@ -1695,7 +1695,7 @@
    ],
    "extId": "205054",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80072,
@@ -1719,7 +1719,7 @@
    ],
    "extId": "205052",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80073,
@@ -1743,7 +1743,7 @@
    ],
    "extId": "205051",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80074,
@@ -1767,7 +1767,7 @@
    ],
    "extId": "192077",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80075,
@@ -1791,7 +1791,7 @@
    ],
    "extId": "191645",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80076,
@@ -1815,7 +1815,7 @@
    ],
    "extId": "192619",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80077,
@@ -1839,7 +1839,7 @@
    ],
    "extId": "199836",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80078,
@@ -1863,7 +1863,7 @@
    ],
    "extId": "194359",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80079,
@@ -1887,7 +1887,7 @@
    ],
    "extId": "201452",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80080,
@@ -1911,7 +1911,7 @@
    ],
    "extId": "191646",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80081,
@@ -1935,7 +1935,7 @@
    ],
    "extId": "192128",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80082,
@@ -1957,7 +1957,7 @@
    ],
    "extId": "191434",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
   },
   {
    "id": 80083,
@@ -1979,16 +1979,64 @@
    ],
    "extId": "191480",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-24"
+   "lastSeen": "2026-12-25"
+  },
+  {
+   "id": 80084,
+   "title": "IIESE 2027",
+   "en": "2027 3rd International Conference on Intelligent Integrated Energy Systems Engineering",
+   "cid": 8,
+   "start": "2027-03-26",
+   "end": "2027-03-28",
+   "loc": "China",
+   "city": "Kunming",
+   "org": "",
+   "deadline": "2027-01-10",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205076",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205076",
+   "firstSeen": "2026-12-25",
+   "lastSeen": "2026-12-25"
+  },
+  {
+   "id": 80085,
+   "title": "MEIIP 2027",
+   "en": "2027 International Conference on Medical Engineering and Intelligent Image Processing",
+   "cid": 7,
+   "start": "2027-03-26",
+   "end": "2027-03-28",
+   "loc": "China",
+   "city": "Chongqing",
+   "org": "",
+   "deadline": "2027-03-12",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205075",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205075",
+   "firstSeen": "2026-12-25",
+   "lastSeen": "2026-12-25"
   }
  ],
- "nextId": 80084,
+ "nextId": 80086,
  "stats": {
-  "addedToday": 17,
-  "updated": 28,
+  "addedToday": 2,
+  "updated": 43,
   "skipped": 7,
   "pruned": 0,
-  "total": 83,
+  "total": 85,
   "requests": 8,
   "errors": []
  }
