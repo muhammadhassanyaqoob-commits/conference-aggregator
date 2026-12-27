@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:13:21.097Z",
+ "updated": "2026-12-27T02:42:30.367Z",
  "conferences": [
   {
    "id": 80001,
@@ -431,7 +431,7 @@
    ],
    "extId": "191360",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80019,
@@ -623,7 +623,7 @@
    ],
    "extId": "191585",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80027,
@@ -647,7 +647,7 @@
    ],
    "extId": "201306",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80028,
@@ -671,7 +671,7 @@
    ],
    "extId": "204640",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80029,
@@ -743,7 +743,7 @@
    ],
    "extId": "204279",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80032,
@@ -767,7 +767,7 @@
    ],
    "extId": "202621",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80033,
@@ -791,7 +791,7 @@
    ],
    "extId": "201367",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80034,
@@ -815,7 +815,7 @@
    ],
    "extId": "191586",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80035,
@@ -839,7 +839,7 @@
    ],
    "extId": "200044",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80036,
@@ -863,7 +863,7 @@
    ],
    "extId": "192175",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80037,
@@ -887,7 +887,7 @@
    ],
    "extId": "192674",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80038,
@@ -911,7 +911,7 @@
    ],
    "extId": "202571",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80039,
@@ -933,7 +933,7 @@
    ],
    "extId": "279224",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80040,
@@ -955,7 +955,7 @@
    ],
    "extId": "280704",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80041,
@@ -977,7 +977,7 @@
    ],
    "extId": "279228",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80042,
@@ -999,7 +999,7 @@
    ],
    "extId": "283047",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80043,
@@ -1359,7 +1359,7 @@
    ],
    "extId": "199684",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80058,
@@ -1479,7 +1479,7 @@
    ],
    "extId": "201167",
    "firstSeen": "2026-12-22",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80063,
@@ -1599,7 +1599,7 @@
    ],
    "extId": "205070",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80068,
@@ -1623,7 +1623,7 @@
    ],
    "extId": "205068",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80069,
@@ -1647,7 +1647,7 @@
    ],
    "extId": "205057",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80070,
@@ -1671,7 +1671,7 @@
    ],
    "extId": "205056",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80071,
@@ -1695,7 +1695,7 @@
    ],
    "extId": "205054",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80072,
@@ -1719,7 +1719,7 @@
    ],
    "extId": "205052",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80073,
@@ -1767,7 +1767,7 @@
    ],
    "extId": "192077",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80075,
@@ -1791,7 +1791,7 @@
    ],
    "extId": "191645",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80076,
@@ -1815,7 +1815,7 @@
    ],
    "extId": "192619",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80077,
@@ -1839,7 +1839,7 @@
    ],
    "extId": "199836",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80078,
@@ -1863,7 +1863,7 @@
    ],
    "extId": "194359",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80079,
@@ -1887,7 +1887,7 @@
    ],
    "extId": "201452",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80080,
@@ -1957,7 +1957,7 @@
    ],
    "extId": "191434",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80083,
@@ -1979,7 +1979,7 @@
    ],
    "extId": "191480",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80084,
@@ -2003,7 +2003,7 @@
    ],
    "extId": "205076",
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80085,
@@ -2027,7 +2027,7 @@
    ],
    "extId": "205075",
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80086,
@@ -2051,7 +2051,7 @@
    ],
    "extId": "205077",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
   },
   {
    "id": 80087,
@@ -2075,16 +2075,112 @@
    ],
    "extId": "192076",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-26"
+   "lastSeen": "2026-12-27"
+  },
+  {
+   "id": 80088,
+   "title": "Interactive Culture 2027",
+   "en": "Interactive Culture: How games expand culture and imagination",
+   "cid": 5,
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "loc": "Collegium Broscianum",
+   "city": "Collegium Broscianum",
+   "org": "",
+   "deadline": "2027-02-28",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205080",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205080",
+   "firstSeen": "2026-12-27",
+   "lastSeen": "2026-12-27"
+  },
+  {
+   "id": 80089,
+   "title": "EWRLC 2027",
+   "en": "20th European Workshop on Reinforcement Learning (EWRL 2027)",
+   "cid": 5,
+   "start": "2027-08-22",
+   "end": "2027-08-25",
+   "loc": "Denmark",
+   "city": "Nyborg",
+   "org": "",
+   "deadline": "2027-03-17",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205073",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205074",
+   "firstSeen": "2026-12-27",
+   "lastSeen": "2026-12-27"
+  },
+  {
+   "id": 80090,
+   "title": "AEMST 2027",
+   "en": "The 3rd International Symposium on Advanced Energy Materials and Next-Generation Storage Technologies (AEMST 2027)",
+   "cid": 8,
+   "start": "2027-04-15",
+   "end": "2027-04-17",
+   "loc": "Thailand",
+   "city": "Bangkok",
+   "org": "",
+   "deadline": "2027-01-25",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205067",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205067",
+   "firstSeen": "2026-12-27",
+   "lastSeen": "2026-12-27"
+  },
+  {
+   "id": 80091,
+   "title": "COGALex-IX 2027",
+   "en": "CogALex IX: Words as Medium and Instrument A Cognitive Toolkit for Language, Thought, Memory, and Knowledge Organization",
+   "cid": 5,
+   "start": "2027-05-14",
+   "end": "2027-04-14",
+   "loc": "Macau (China)",
+   "city": "Macau (China)",
+   "org": "",
+   "deadline": "2027-02-08",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205058",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205059",
+   "firstSeen": "2026-12-27",
+   "lastSeen": "2026-12-27"
   }
  ],
- "nextId": 80088,
+ "nextId": 80092,
  "stats": {
-  "addedToday": 2,
-  "updated": 43,
-  "skipped": 6,
+  "addedToday": 4,
+  "updated": 41,
+  "skipped": 4,
   "pruned": 0,
-  "total": 87,
+  "total": 91,
   "requests": 8,
   "errors": []
  }
