@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:02:07.215Z",
+ "updated": "2026-12-29T04:47:41.736Z",
  "conferences": [
   {
    "id": 80001,
@@ -395,7 +395,7 @@
    "loc": "Switzerland",
    "city": "Zurich",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -407,7 +407,7 @@
    ],
    "extId": "192723",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80018,
@@ -587,7 +587,7 @@
    "loc": "Switzerland",
    "city": "Zurich",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -599,7 +599,7 @@
    ],
    "extId": "195089",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-23"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80026,
@@ -611,7 +611,7 @@
    "loc": "Switzerland",
    "city": "Zurich",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -623,7 +623,7 @@
    ],
    "extId": "191585",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80027,
@@ -635,7 +635,7 @@
    "loc": "Online",
    "city": "Online",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-03",
    "idx": [
     "EI"
    ],
@@ -647,7 +647,7 @@
    ],
    "extId": "201306",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80028,
@@ -671,7 +671,7 @@
    ],
    "extId": "204640",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80029,
@@ -779,7 +779,7 @@
    "loc": "Canada",
    "city": "Vancouver",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -791,7 +791,7 @@
    ],
    "extId": "201367",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80034,
@@ -803,7 +803,7 @@
    "loc": "Austria",
    "city": "Vienna",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-03",
    "idx": [
     "EI"
    ],
@@ -815,7 +815,7 @@
    ],
    "extId": "191586",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80035,
@@ -827,7 +827,7 @@
    "loc": "Canada",
    "city": "Vancouver",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -839,7 +839,7 @@
    ],
    "extId": "200044",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80036,
@@ -851,7 +851,7 @@
    "loc": "Australia",
    "city": "Sydney",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-03",
    "idx": [
     "EI"
    ],
@@ -863,7 +863,7 @@
    ],
    "extId": "192175",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80037,
@@ -875,7 +875,7 @@
    "loc": "Canada",
    "city": "Vancouver",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -887,7 +887,7 @@
    ],
    "extId": "192674",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80038,
@@ -911,7 +911,7 @@
    ],
    "extId": "202571",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80039,
@@ -933,7 +933,7 @@
    ],
    "extId": "279224",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80040,
@@ -955,7 +955,7 @@
    ],
    "extId": "280704",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80041,
@@ -977,7 +977,7 @@
    ],
    "extId": "279228",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80042,
@@ -999,7 +999,7 @@
    ],
    "extId": "283047",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80043,
@@ -1827,7 +1827,7 @@
    "loc": "Switzerland",
    "city": "Zurich",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -1839,7 +1839,7 @@
    ],
    "extId": "199836",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80078,
@@ -1851,7 +1851,7 @@
    "loc": "Canada",
    "city": "Vancouver",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-02",
    "idx": [
     "EI"
    ],
@@ -1863,7 +1863,7 @@
    ],
    "extId": "194359",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80079,
@@ -1947,7 +1947,7 @@
    "loc": "Australia",
    "city": "Melbourne",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-03",
    "idx": [],
    "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191434",
    "source": "wikicfp",
@@ -1957,7 +1957,7 @@
    ],
    "extId": "191434",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80083,
@@ -1969,7 +1969,7 @@
    "loc": "Australia",
    "city": "Melbourne",
    "org": "",
-   "deadline": "2026-12-26",
+   "deadline": "2027-01-03",
    "idx": [],
    "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=191480",
    "source": "wikicfp",
@@ -1979,7 +1979,7 @@
    ],
    "extId": "191480",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80084,
@@ -2003,7 +2003,7 @@
    ],
    "extId": "205076",
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80085,
@@ -2027,7 +2027,7 @@
    ],
    "extId": "205075",
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80086,
@@ -2051,7 +2051,7 @@
    ],
    "extId": "205077",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80087,
@@ -2099,7 +2099,7 @@
    ],
    "extId": "205080",
    "firstSeen": "2026-12-27",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80089,
@@ -2123,7 +2123,7 @@
    ],
    "extId": "205074",
    "firstSeen": "2026-12-27",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80090,
@@ -2195,7 +2195,7 @@
    ],
    "extId": "205089",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80093,
@@ -2217,7 +2217,7 @@
    ],
    "extId": "203480",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80094,
@@ -2239,7 +2239,7 @@
    ],
    "extId": "195009",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80095,
@@ -2261,7 +2261,7 @@
    ],
    "extId": "192324",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-29"
   },
   {
    "id": 80096,
@@ -2284,15 +2284,303 @@
    "extId": "200171",
    "firstSeen": "2026-12-28",
    "lastSeen": "2026-12-28"
+  },
+  {
+   "id": 80097,
+   "title": "AIPC 2027",
+   "en": "2027 2nd International Conference on Aerospace, Intelligent Perception and Control",
+   "cid": 8,
+   "start": "2027-03-26",
+   "end": "2027-03-28",
+   "loc": "China",
+   "city": "Beijing",
+   "org": "",
+   "deadline": "2027-01-11",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205101",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205101",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80098,
+   "title": "CAMMIC 2027",
+   "en": "2027 7th International Conference on Applied Mathematics, Modelling and Intelligent Computing",
+   "cid": 6,
+   "start": "2027-03-26",
+   "end": "2027-03-28",
+   "loc": "China",
+   "city": "Ningbo",
+   "org": "",
+   "deadline": "2027-01-11",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205100",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205100",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80099,
+   "title": "TDI 2027",
+   "en": "5th International Workshop on Trends in Digital Identity",
+   "cid": 5,
+   "start": "2027-06-21",
+   "end": "2027-06-21",
+   "loc": "United Kingdom",
+   "city": "Edinburgh",
+   "org": "",
+   "deadline": "2027-02-15",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205098",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205098",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80100,
+   "title": "IPEC 2027",
+   "en": "2027 8th Asia-Pacific Conference on Image Processing, Electronics and Computers",
+   "cid": 8,
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "loc": "China",
+   "city": "Dalian",
+   "org": "",
+   "deadline": "2027-02-15",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205095",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205095",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80101,
+   "title": "NNY 2027",
+   "en": "Nullcon New York 2027",
+   "cid": 5,
+   "start": "2027-05-03",
+   "end": "2027-05-05",
+   "loc": "New York",
+   "city": "New York",
+   "org": "",
+   "deadline": "2027-01-04",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205094",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205094",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80102,
+   "title": "SciSec 2027",
+   "en": "The 9th International Conference on Science of Cyber Security",
+   "cid": 5,
+   "start": "2027-06-22",
+   "end": "2027-06-24",
+   "loc": "Norway",
+   "city": "Gjøvik",
+   "org": "",
+   "deadline": "2027-04-02",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205086",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205086",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80103,
+   "title": "GenesisWork - 2027",
+   "en": "The Genesis of a Work",
+   "cid": 5,
+   "start": "2027-11-18",
+   "end": "2027-11-19",
+   "loc": "Paris",
+   "city": "Paris",
+   "org": "",
+   "deadline": "2027-03-01",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205082",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205083",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80104,
+   "title": "ICBED 2027",
+   "en": "16th International Conference on Business and Economic Development (ICBED-2027)- Promoting Innovation, AI and Sustainability",
+   "cid": 9,
+   "start": "2027-04-19",
+   "end": "2027-04-20",
+   "loc": "C3S Business School Carrer de Mallorca",
+   "city": "C3S Business School Carrer de Mallorca",
+   "org": "",
+   "deadline": "2027-02-20",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205081",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205081",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80105,
+   "title": "ITCA 2027",
+   "en": "15th International Conference of Information Technology, Control and Automation",
+   "cid": 8,
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "loc": "Canada",
+   "city": "Vancouver",
+   "org": "",
+   "deadline": "2027-01-02",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=201650",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "201650",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80106,
+   "title": "SE 2027",
+   "en": "15th International Conference on Software Engineering & Trends",
+   "cid": 8,
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "loc": "Canada",
+   "city": "Vancouver",
+   "org": "",
+   "deadline": "2027-01-02",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=204283",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "204283",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80107,
+   "title": "CoNeCo 2027",
+   "en": "19th International Conference on Computer Networks & Communications",
+   "cid": 5,
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "loc": "Canada",
+   "city": "Vancouver",
+   "org": "",
+   "deadline": "2027-01-02",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=202479",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "202479",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
+  },
+  {
+   "id": 80108,
+   "title": "CMIT 2027",
+   "en": "15th International Conference of Managing Information Technology",
+   "cid": 5,
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "loc": "Canada",
+   "city": "Vancouver",
+   "org": "",
+   "deadline": "2027-01-02",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=202539",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "202539",
+   "firstSeen": "2026-12-29",
+   "lastSeen": "2026-12-29"
   }
  ],
- "nextId": 80097,
+ "nextId": 80109,
  "stats": {
-  "addedToday": 5,
-  "updated": 40,
-  "skipped": 5,
+  "addedToday": 12,
+  "updated": 31,
+  "skipped": 8,
   "pruned": 0,
-  "total": 96,
+  "total": 108,
   "requests": 8,
   "errors": []
  }
