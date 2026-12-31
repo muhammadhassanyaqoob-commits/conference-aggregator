@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:36:57.216Z",
+ "updated": "2026-12-31T03:46:33.510Z",
  "conferences": [
   {
    "id": 80001,
@@ -407,7 +407,7 @@
    ],
    "extId": "192723",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80018,
@@ -623,7 +623,7 @@
    ],
    "extId": "191585",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80027,
@@ -647,7 +647,7 @@
    ],
    "extId": "201306",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80028,
@@ -671,7 +671,7 @@
    ],
    "extId": "204640",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80029,
@@ -791,7 +791,7 @@
    ],
    "extId": "201367",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80034,
@@ -815,7 +815,7 @@
    ],
    "extId": "191586",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80035,
@@ -839,7 +839,7 @@
    ],
    "extId": "200044",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80036,
@@ -863,7 +863,7 @@
    ],
    "extId": "192175",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80037,
@@ -887,7 +887,7 @@
    ],
    "extId": "192674",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80038,
@@ -911,7 +911,7 @@
    ],
    "extId": "202571",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80039,
@@ -933,7 +933,7 @@
    ],
    "extId": "279224",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80040,
@@ -955,7 +955,7 @@
    ],
    "extId": "280704",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80041,
@@ -977,7 +977,7 @@
    ],
    "extId": "279228",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80042,
@@ -999,7 +999,7 @@
    ],
    "extId": "283047",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80043,
@@ -1839,7 +1839,7 @@
    ],
    "extId": "199836",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80078,
@@ -1863,7 +1863,7 @@
    ],
    "extId": "194359",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80079,
@@ -1957,7 +1957,7 @@
    ],
    "extId": "191434",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80083,
@@ -1979,7 +1979,7 @@
    ],
    "extId": "191480",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80084,
@@ -2217,7 +2217,7 @@
    ],
    "extId": "203480",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80094,
@@ -2239,7 +2239,7 @@
    ],
    "extId": "195009",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80095,
@@ -2261,7 +2261,7 @@
    ],
    "extId": "192324",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80096,
@@ -2499,7 +2499,7 @@
    ],
    "extId": "201650",
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80106,
@@ -2523,7 +2523,7 @@
    ],
    "extId": "204283",
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80107,
@@ -2547,7 +2547,7 @@
    ],
    "extId": "202479",
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80108,
@@ -2595,7 +2595,7 @@
    ],
    "extId": "205134",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80110,
@@ -2643,7 +2643,7 @@
    ],
    "extId": "205125",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80112,
@@ -2667,7 +2667,7 @@
    ],
    "extId": "205123",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80113,
@@ -2691,7 +2691,7 @@
    ],
    "extId": "205121",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80114,
@@ -2715,7 +2715,7 @@
    ],
    "extId": "205119",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80115,
@@ -2739,7 +2739,7 @@
    ],
    "extId": "205117",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80116,
@@ -2755,7 +2755,7 @@
    "idx": [
     "EI"
    ],
-   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205114",
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205115",
    "source": "wikicfp",
    "lang": "en",
    "sources": [
@@ -2763,7 +2763,7 @@
    ],
    "extId": "205115",
    "firstSeen": "2026-12-30",
-   "lastSeen": "2026-12-30"
+   "lastSeen": "2026-12-31"
   },
   {
    "id": 80117,
@@ -2836,15 +2836,159 @@
    "extId": "205109",
    "firstSeen": "2026-12-30",
    "lastSeen": "2026-12-30"
+  },
+  {
+   "id": 80120,
+   "title": "AAAES 2027",
+   "en": "2027 International Conference on Artificial Intelligence, Automation, and Energy Systems",
+   "cid": 8,
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "loc": "Singapore",
+   "city": "Singapore",
+   "org": "",
+   "deadline": "2027-04-09",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205152",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205152",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
+  },
+  {
+   "id": 80121,
+   "title": "GLARE @ IEEE CEC 2027",
+   "en": "Governance of Large Language Model Applications, Risks, and Ethics in Public Administration (GLARE)",
+   "cid": 5,
+   "start": "2027-07-25",
+   "end": "2027-07-28",
+   "loc": "The Edinburgh International Conference C",
+   "city": "The Edinburgh International Conference C",
+   "org": "",
+   "deadline": "2027-02-28",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205151",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205151",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
+  },
+  {
+   "id": 80122,
+   "title": "GIM 2027",
+   "en": "2027 International Conference on Green Intelligent Manufacturing",
+   "cid": 8,
+   "start": "2027-04-20",
+   "end": "2027-04-22",
+   "loc": "United Kingdom",
+   "city": "Birmingham",
+   "org": "",
+   "deadline": "2027-04-06",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205145",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205145",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
+  },
+  {
+   "id": 80123,
+   "title": "IoTIS 2027",
+   "en": "2027 International Conference on Internet of Things, Intelligent Transportation, and Smart Cities",
+   "cid": 5,
+   "start": "2027-04-09",
+   "end": "2027-04-11",
+   "loc": "China",
+   "city": "Hong Kong",
+   "org": "",
+   "deadline": "2027-03-26",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205144",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205144",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
+  },
+  {
+   "id": 80124,
+   "title": "WALC 2027",
+   "en": "2nd Edition of World Aging & Longevity Conference",
+   "cid": 5,
+   "start": "2027-09-20",
+   "end": "2027-09-22",
+   "loc": "Delta Hotels Heathrow Windsor Ditton Rd",
+   "city": "Delta Hotels Heathrow Windsor Ditton Rd",
+   "org": "",
+   "deadline": "2027-09-10",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205137",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205137",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
+  },
+  {
+   "id": 80125,
+   "title": "AutoML 2027",
+   "en": "AutoML 2027",
+   "cid": 5,
+   "start": "2027-08-17",
+   "end": "2027-08-20",
+   "loc": "St Andrew",
+   "city": "St Andrew",
+   "org": "",
+   "deadline": "2027-03-10",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205126",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205126",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   }
  ],
- "nextId": 80120,
+ "nextId": 80126,
  "stats": {
-  "addedToday": 11,
-  "updated": 34,
-  "skipped": 4,
+  "addedToday": 6,
+  "updated": 38,
+  "skipped": 5,
   "pruned": 0,
-  "total": 119,
+  "total": 125,
   "requests": 8,
   "errors": []
  }
