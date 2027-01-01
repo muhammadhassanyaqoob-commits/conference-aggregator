@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:46:33.510Z",
+ "updated": "2027-01-01T03:53:48.068Z",
  "conferences": [
   {
    "id": 80001,
@@ -407,7 +407,7 @@
    ],
    "extId": "192723",
    "firstSeen": "2026-12-19",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80018,
@@ -623,7 +623,7 @@
    ],
    "extId": "191585",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80027,
@@ -647,7 +647,7 @@
    ],
    "extId": "201306",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80028,
@@ -671,7 +671,7 @@
    ],
    "extId": "204640",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80029,
@@ -791,7 +791,7 @@
    ],
    "extId": "201367",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80034,
@@ -815,7 +815,7 @@
    ],
    "extId": "191586",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80035,
@@ -839,7 +839,7 @@
    ],
    "extId": "200044",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80036,
@@ -863,7 +863,7 @@
    ],
    "extId": "192175",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80037,
@@ -887,7 +887,7 @@
    ],
    "extId": "192674",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80038,
@@ -911,7 +911,7 @@
    ],
    "extId": "202571",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80039,
@@ -933,7 +933,7 @@
    ],
    "extId": "279224",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80040,
@@ -955,7 +955,7 @@
    ],
    "extId": "280704",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80041,
@@ -977,7 +977,7 @@
    ],
    "extId": "279228",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80042,
@@ -999,7 +999,7 @@
    ],
    "extId": "283047",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80043,
@@ -1839,7 +1839,7 @@
    ],
    "extId": "199836",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80078,
@@ -1863,7 +1863,7 @@
    ],
    "extId": "194359",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80079,
@@ -1957,7 +1957,7 @@
    ],
    "extId": "191434",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80083,
@@ -1979,7 +1979,7 @@
    ],
    "extId": "191480",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80084,
@@ -2217,7 +2217,7 @@
    ],
    "extId": "203480",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80094,
@@ -2239,7 +2239,7 @@
    ],
    "extId": "195009",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80095,
@@ -2261,7 +2261,7 @@
    ],
    "extId": "192324",
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80096,
@@ -2499,7 +2499,7 @@
    ],
    "extId": "201650",
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80106,
@@ -2523,7 +2523,7 @@
    ],
    "extId": "204283",
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80107,
@@ -2547,7 +2547,7 @@
    ],
    "extId": "202479",
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-31"
+   "lastSeen": "2027-01-01"
   },
   {
    "id": 80108,
@@ -2980,15 +2980,255 @@
    "extId": "205126",
    "firstSeen": "2026-12-31",
    "lastSeen": "2026-12-31"
+  },
+  {
+   "id": 80126,
+   "title": "ACESD 2027",
+   "en": "Springer--2027 12th Asia Conference on Environment and Sustainable Development (ACESD 2027)",
+   "cid": 5,
+   "start": "2027-11-05",
+   "end": "2027-11-08",
+   "loc": "Japan",
+   "city": "Nagoya",
+   "org": "",
+   "deadline": "2027-05-20",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205197",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205198",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80127,
+   "title": "ICSGCE 2027",
+   "en": "IEEE--2027 15th International Conference on Smart Grid and Clean Energy Technologies (ICSGCE 2027)",
+   "cid": 8,
+   "start": "2027-10-22",
+   "end": "2027-10-24",
+   "loc": "Australia",
+   "city": "Melbourne",
+   "org": "",
+   "deadline": "2027-05-05",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205195",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205195",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80128,
+   "title": "WAIE 2027",
+   "en": "IEEE--2027 9th International Workshop on Artificial Intelligence and Education (WAIE 2027)",
+   "cid": 9,
+   "start": "2027-09-25",
+   "end": "2027-09-28",
+   "loc": "Japan",
+   "city": "Fukuoka",
+   "org": "",
+   "deadline": "2027-04-05",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205193",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205193",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80129,
+   "title": "PEAE 2027",
+   "en": "2027 5th International Conference on Power and Automation Engineering (PEAE 2027)",
+   "cid": 8,
+   "start": "2027-07-29",
+   "end": "2027-07-31",
+   "loc": "China",
+   "city": "Xi'an",
+   "org": "",
+   "deadline": "2027-03-05",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205191",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205192",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80130,
+   "title": "ICMES 2027",
+   "en": "2027 10th International Conference on Mechatronics and Electrical Systems (ICMES 2027)",
+   "cid": 8,
+   "start": "2027-09-17",
+   "end": "2027-09-19",
+   "loc": "Xinjiang",
+   "city": "Kashi University",
+   "org": "",
+   "deadline": "2027-03-15",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205189",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205190",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80131,
+   "title": "ITCC 2027",
+   "en": "2027 9th International Conference on Information Technology and Computer Communications (ITCC 2027)",
+   "cid": 5,
+   "start": "2027-08-20",
+   "end": "2027-08-22",
+   "loc": "Japan",
+   "city": "Fukuoka",
+   "org": "",
+   "deadline": "2027-03-20",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205187",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205188",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80132,
+   "title": "ICAISE 2027",
+   "en": "2027 The 6th International Conference on Artificial Intelligence and Software Engineering (ICAISE 2027)",
+   "cid": 8,
+   "start": "2027-08-20",
+   "end": "2027-08-22",
+   "loc": "Japan",
+   "city": "Fukuoka",
+   "org": "",
+   "deadline": "2027-03-20",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205185",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205186",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80133,
+   "title": "ICMCE 2027",
+   "en": "2027 13th International Conference on Mechatronics and Control Engineering (ICMCE 2027)",
+   "cid": 8,
+   "start": "2027-10-12",
+   "end": "2027-10-14",
+   "loc": "Hungary",
+   "city": "Budapest",
+   "org": "",
+   "deadline": "2027-06-01",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205183",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205184",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80134,
+   "title": "Springer AISS 2027",
+   "en": "Springer--2027 Third International Conference on Artificial Intelligence for Sustainable Society (AISS 2027)",
+   "cid": 5,
+   "start": "2027-10-22",
+   "end": "2027-10-24",
+   "loc": "Japan",
+   "city": "Kyoto",
+   "org": "",
+   "deadline": "2027-05-30",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205181",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205182",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
+  },
+  {
+   "id": 80135,
+   "title": "ICGSP 2027",
+   "en": "2027 11th International Conference on Graphics and Signal Processing (ICGSP 2027)",
+   "cid": 5,
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "loc": "UK",
+   "city": "London",
+   "org": "",
+   "deadline": "2027-04-15",
+   "idx": [
+    "EI"
+   ],
+   "url": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=205179",
+   "source": "wikicfp",
+   "lang": "en",
+   "sources": [
+    "wikicfp"
+   ],
+   "extId": "205180",
+   "firstSeen": "2027-01-01",
+   "lastSeen": "2027-01-01"
   }
  ],
- "nextId": 80126,
+ "nextId": 80136,
  "stats": {
-  "addedToday": 6,
-  "updated": 38,
-  "skipped": 5,
+  "addedToday": 10,
+  "updated": 33,
+  "skipped": 6,
   "pruned": 0,
-  "total": 125,
+  "total": 135,
   "requests": 8,
   "errors": []
  }
